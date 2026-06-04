@@ -7,9 +7,10 @@ import DailyDiaryLog from '@/components/DailyDiaryLog';
 import TriggerWizard from '@/components/TriggerWizard';
 import SessionWorksheets from '@/components/SessionWorksheets';
 import AdminConsole from '@/components/AdminConsole';
-import { ShieldCheck, Plus, Check } from 'lucide-react';
+import PatientJourneyTour from '@/components/PatientJourneyTour';
+import { ShieldCheck, Plus, Check, Compass, BookOpen, Zap, ClipboardList, Settings, Lock } from 'lucide-react';
 
-type TabId = 'wheel' | 'blueprint' | 'wizard' | 'worksheets' | 'admin';
+type TabId = 'wheel' | 'blueprint' | 'wizard' | 'worksheets' | 'settings' | 'admin';
 
 export default function PatientDashboard() {
   const [activeTab, setActiveTab] = useState<TabId>('wheel');
@@ -67,37 +68,55 @@ export default function PatientDashboard() {
         <p style={styles.subtitle}>ABA Tracking Companion • Session {currentSession} Progress</p>
       </header>
 
-      {/* Primary 5-Tab Navigator */}
+      {/* Session Guided Journey Tour */}
+      <PatientJourneyTour 
+        currentSession={currentSession} 
+        onNavigateTab={(tabId) => setActiveTab(tabId)} 
+      />
+
+      {/* Mobile-first bottom navigation bar */}
       <nav style={styles.tabsNav}>
         <button 
           onClick={() => setActiveTab('wheel')}
-          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'wheel' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'wheel' ? 700 : 400 }}
+          style={{ ...styles.tabBtn, color: activeTab === 'wheel' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
         >
-          My Wheel
+          <Compass size={20} />
+          <span style={styles.tabLabel}>Wheel</span>
         </button>
         <button 
           onClick={() => setActiveTab('blueprint')}
-          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'blueprint' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'blueprint' ? 700 : 400 }}
+          style={{ ...styles.tabBtn, color: activeTab === 'blueprint' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
         >
-          My Blueprint
+          <BookOpen size={20} />
+          <span style={styles.tabLabel}>Blueprint</span>
         </button>
         <button 
           onClick={() => setActiveTab('wizard')}
-          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'wizard' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'wizard' ? 700 : 400 }}
+          style={{ ...styles.tabBtn, color: activeTab === 'wizard' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
         >
-          Triage Wizard
+          <Zap size={20} />
+          <span style={styles.tabLabel}>Triage</span>
         </button>
         <button 
           onClick={() => setActiveTab('worksheets')}
-          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'worksheets' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'worksheets' ? 700 : 400 }}
+          style={{ ...styles.tabBtn, color: activeTab === 'worksheets' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
         >
-          Worksheets
+          <ClipboardList size={20} />
+          <span style={styles.tabLabel}>Worksheets</span>
+        </button>
+        <button 
+          onClick={() => setActiveTab('settings')}
+          style={{ ...styles.tabBtn, color: activeTab === 'settings' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
+        >
+          <Settings size={20} />
+          <span style={styles.tabLabel}>Pairing</span>
         </button>
         <button 
           onClick={() => setActiveTab('admin')}
-          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'admin' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'admin' ? 700 : 400 }}
+          style={{ ...styles.tabBtn, color: activeTab === 'admin' ? 'var(--color-active-primary)' : 'var(--color-charcoal-light)' }}
         >
-          Admin Console
+          <Lock size={20} />
+          <span style={styles.tabLabel}>Admin</span>
         </button>
       </nav>
 
@@ -306,6 +325,35 @@ export default function PatientDashboard() {
           </div>
         )}
         {activeTab === 'worksheets' && <SessionWorksheets />}
+        
+        {/* Tab 5: Settings / Pairing Code */}
+        {activeTab === 'settings' && (
+          <div style={styles.gridSingleColumn}>
+            <section style={styles.card}>
+              <h2 style={styles.cardTitle}>Settings & Practitioner Pairing</h2>
+              <p style={styles.cardSubtitle}>Link your Anchored Companion with your psychologist's practitioner dashboard</p>
+              
+              <div style={styles.pairingContainer}>
+                <div style={styles.pairingCodeBox}>
+                  <span style={styles.pairingCodeLabel}>Your Unique Pairing Code</span>
+                  <div style={styles.pairingCodeVal}>ABA-829-XQ8</div>
+                  <p style={styles.pairingCodeDesc}>Share this code with your psychologist to sync your Anchor Wheel, triggers, and daily entries in real-time.</p>
+                </div>
+
+                <div style={styles.syncStatusCard}>
+                  <div style={styles.syncStatusHeader}>
+                    <div style={styles.syncStatusIndicator} />
+                    <span style={styles.syncStatusText}>Connected to Practitioner</span>
+                  </div>
+                  <p style={styles.syncStatusDetail}>Last synchronized: Just now</p>
+                  <p style={styles.practitionerInfo}>Psychologist: <strong>Dr. Anthony Townsend</strong></p>
+                  <button style={styles.revokeBtn}>Revoke Connection</button>
+                </div>
+              </div>
+            </section>
+          </div>
+        )}
+
         {activeTab === 'admin' && <AdminConsole />}
 
       </div>
@@ -329,7 +377,7 @@ const styles: Record<string, React.CSSProperties> = {
   main: {
     maxWidth: '1000px',
     margin: '0 auto',
-    padding: '2rem 1.5rem',
+    padding: '2rem 1.5rem 6.5rem 1.5rem',
     display: 'flex',
     flexDirection: 'column',
     gap: '2rem',
@@ -348,21 +396,119 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: '0.25rem',
   },
   tabsNav: {
+    position: 'fixed',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: 'var(--color-surface-white)',
+    borderTop: '1px solid var(--color-neutral-border)',
     display: 'flex',
-    justifyContent: 'center',
-    gap: '1rem',
-    borderBottom: '1px solid var(--color-neutral-border)',
-    paddingBottom: '0.5rem',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    padding: '0.625rem 0.25rem',
+    zIndex: 1000,
+    boxShadow: '0 -2px 10px rgba(0,0,0,0.05)',
   },
   tabBtn: {
     background: 'none',
     border: 'none',
-    borderBottom: '3px solid transparent',
-    padding: '0.5rem 1rem',
-    fontSize: '1rem',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    gap: '0.25rem',
     cursor: 'pointer',
+    transition: 'var(--color-active-transition)',
+    flex: 1,
+  },
+  tabLabel: {
+    fontSize: '0.7rem',
+    fontWeight: 600,
+  },
+  pairingContainer: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+    gap: '1.5rem',
+    marginTop: '0.5rem',
+  },
+  pairingCodeBox: {
+    backgroundColor: 'var(--color-bg-sand)',
+    border: '1px solid var(--color-neutral-border)',
+    borderRadius: '16px',
+    padding: '1.5rem',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.75rem',
+    alignItems: 'center',
+    textAlign: 'center',
+  },
+  pairingCodeLabel: {
+    fontSize: '0.75rem',
+    fontWeight: 700,
+    textTransform: 'uppercase',
+    color: 'var(--color-charcoal-light)',
+    letterSpacing: '0.05em',
+  },
+  pairingCodeVal: {
+    fontSize: '2rem',
+    fontWeight: 800,
+    color: 'var(--color-active-primary)',
+    letterSpacing: '0.05em',
+    fontFamily: 'monospace',
+    padding: '0.5rem 1rem',
+    backgroundColor: 'var(--color-surface-white)',
+    border: '1px dashed var(--color-neutral-border)',
+    borderRadius: '8px',
+  },
+  pairingCodeDesc: {
+    fontSize: '0.8rem',
+    color: 'var(--color-charcoal-light)',
+    lineHeight: '1.4',
+  },
+  syncStatusCard: {
+    backgroundColor: 'var(--color-surface-white)',
+    border: '1px solid var(--color-neutral-border)',
+    borderRadius: '16px',
+    padding: '1.5rem',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.75rem',
+  },
+  syncStatusHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '0.5rem',
+  },
+  syncStatusIndicator: {
+    width: '10px',
+    height: '10px',
+    borderRadius: '50%',
+    backgroundColor: 'hsl(142, 60%, 45%)',
+    boxShadow: '0 0 8px hsl(142, 60%, 45%)',
+  },
+  syncStatusText: {
+    fontSize: '0.875rem',
+    fontWeight: 700,
     color: 'var(--color-charcoal)',
-    transition: 'all 0.25s ease',
+  },
+  syncStatusDetail: {
+    fontSize: '0.8rem',
+    color: 'var(--color-charcoal-light)',
+  },
+  practitionerInfo: {
+    fontSize: '0.875rem',
+    color: 'var(--color-charcoal)',
+  },
+  revokeBtn: {
+    marginTop: 'auto',
+    backgroundColor: 'transparent',
+    border: '1px solid var(--aba-state-red)',
+    color: 'var(--color-charcoal)',
+    borderRadius: '8px',
+    padding: '0.5rem',
+    fontSize: '0.8rem',
+    fontWeight: 600,
+    cursor: 'pointer',
+    transition: 'var(--color-active-transition)',
   },
   viewsWrapper: {
     minHeight: '400px',

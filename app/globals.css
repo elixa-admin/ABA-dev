@@ -1,25 +1,41 @@
 :root {
-  /* Warm Palette Tokens */
-  --color-charcoal: hsl(240, 6%, 20%);
-  --color-charcoal-light: hsl(240, 4%, 40%);
-  --color-sage: hsl(142, 20%, 45%);
-  --color-sage-light: hsl(142, 24%, 93%);
-  --color-chamomile: hsl(43, 96%, 89%);
-  --color-chamomile-dark: hsl(43, 70%, 50%);
-  --color-bg-sand: hsl(40, 20%, 97%);
+  /* Brand Color Palette */
+  --color-anchor-navy: #0B2248;     /* Primary Text & Headers */
+  --color-sunrise-orange: #FF8A2A;  /* Highlights, CTAs */
+  --color-golden-sunrise: #FFB347;  /* Accents, Gradients */
+  --color-deep-teal: #0F7C8A;       /* Secondary Actions */
+  --color-ocean-blue: #1D5F9A;      /* Links, Information */
+  --color-soft-sage: #8DBB8D;       /* Growth, Success */
+  --color-warm-sand: #F6F0E8;       /* Backgrounds, Surfaces */
+
+  /* Legacy layout maps & Theme Adaptations */
+  --color-charcoal: var(--color-anchor-navy);
+  --color-charcoal-light: #203A60;
+  --color-sage: var(--color-soft-sage);
+  --color-sage-light: #EBF3EB;
+  --color-chamomile: var(--color-golden-sunrise);
+  --color-chamomile-dark: var(--color-sunrise-orange);
+  --color-bg-sand: var(--color-warm-sand);
   --color-surface-white: #ffffff;
-  --color-neutral-border: hsl(240, 5%, 90%);
+  --color-neutral-border: #E5DDD3;
 
-  /* 5 Emotional States Palette */
-  --aba-state-white: #f8faf5;
-  --aba-state-yellow: #fde047;
-  --aba-state-orange: #fb923c;
-  --aba-state-red: #fca5a5;
-  --aba-state-black: #27272a;
+  /* 5 Emotional States Palette - Vibrant & Theme-aligned */
+  --aba-state-white: #F4F8F4;   /* Calm state (Soft Sage tint) */
+  --aba-state-yellow: #FFF9E6;  /* Mild alert (Golden Sunrise tint) */
+  --aba-state-orange: #FFF2E6;  /* Moderate alert (Sunrise Orange tint) */
+  --aba-state-red: #FDF1F1;     /* High alert */
+  --aba-state-black: #0B2248;    /* Crisis state (Anchor Navy) */
 
-  /* Typography variables */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  /* Active UI Interactions */
+  --color-active-primary: var(--color-sunrise-orange);
+  --color-active-primary-hover: #E57920;
+  --color-active-bg-hover: #EFE8DE;
+  --color-focus-ring: rgba(255, 138, 42, 0.4);
+  --color-active-transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typography variables with fallbacks */
+  --font-sans: var(--font-sans, 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif);
+  --font-heading: var(--font-heading, 'Cormorant Garamond', Georgia, serif);
 }
 
 * {
