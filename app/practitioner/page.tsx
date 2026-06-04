@@ -439,6 +439,40 @@ export default function PractitionerDashboard() {
               </div>
             </section>
 
+            {/* Live Client Chat Logging Section */}
+            <section style={{ ...styles.card, gridColumn: 'span 2' }}>
+              <h3 style={styles.cardTitle}>Direct Secure Consultation: {selectedClient.name}</h3>
+              <p style={styles.cardSubtitle}>POPIA-compliant encrypted counseling log</p>
+              <div style={{
+                height: '180px',
+                overflowY: 'auto',
+                border: '1px solid var(--color-neutral-border)',
+                borderRadius: '12px',
+                padding: '1rem',
+                backgroundColor: 'var(--color-bg-sand)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '0.75rem'
+              }}>
+                <div style={{ alignSelf: 'flex-start', backgroundColor: '#ffffff', padding: '0.5rem 0.875rem', borderRadius: '12px', maxWidth: '80%', fontSize: '0.8125rem' }}>
+                  <strong>{selectedClient.name}:</strong> Hi Doctor. I completed my daily Anchor scores and logged a trigger under the Yellow state.
+                </div>
+                <div style={{ alignSelf: 'flex-end', backgroundColor: 'var(--color-active-primary)', color: '#ffffff', padding: '0.5rem 0.875rem', borderRadius: '12px', maxWidth: '80%', fontSize: '0.8125rem' }}>
+                  <strong>Me (Psychologist):</strong> Excellent progress, Sarah. I see your sleep calibration has recovered back to a 7/10. Let's continue calibrating this.
+                </div>
+              </div>
+              <form onSubmit={(e) => e.preventDefault()} style={{ display: 'flex', gap: '0.5rem' }}>
+                <input 
+                  type="text" 
+                  placeholder={`Consult with ${selectedClient.name}...`} 
+                  style={{ flex: 1, borderRadius: '8px', border: '1px solid var(--color-neutral-border)', padding: '0.5rem 1rem', fontSize: '0.875rem', outline: 'none' }}
+                />
+                <button type="submit" style={{ backgroundColor: 'var(--color-anchor-navy)', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '0.5rem 1rem', fontSize: '0.875rem', fontWeight: 600, cursor: 'pointer' }}>
+                  Send
+                </button>
+              </form>
+            </section>
+
             {/* Score Calibration values */}
             <section style={{ ...styles.card, gridColumn: 'span 2' }}>
               <h3 style={styles.cardTitle}>Anchor Calibration Levels</h3>

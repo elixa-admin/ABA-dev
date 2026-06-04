@@ -8,6 +8,7 @@ import TriggerWizard from '@/components/TriggerWizard';
 import SessionWorksheets from '@/components/SessionWorksheets';
 import AdminConsole from '@/components/AdminConsole';
 import PatientJourneyTour from '@/components/PatientJourneyTour';
+import WhiteStateMentor from '@/components/WhiteStateMentor';
 import { ShieldCheck, Plus, Check, Compass, BookOpen, Zap, ClipboardList, Settings, Lock } from 'lucide-react';
 
 type TabId = 'wheel' | 'blueprint' | 'wizard' | 'worksheets' | 'settings' | 'admin';
@@ -185,6 +186,9 @@ export default function PatientDashboard() {
                   Current State: {emotionalState.toUpperCase()}
                 </span>
               </div>
+
+              {/* White State Mentor & Chat */}
+              <WhiteStateMentor />
             </section>
           </div>
         )}
