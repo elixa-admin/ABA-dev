@@ -1,0 +1,21 @@
+{
+  "name": "Anchored - ABA Companion",
+  "short_name": "Anchored",
+  "description": "Companion tracking application for the Anchor-Based Approach",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAF9F6",
+  "theme_color": "#5F8575",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
