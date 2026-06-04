@@ -1,0 +1,22 @@
+{
+  "id": "coin-theory",
+  "name": "Coin Theory",
+  "definition": "The notion that we have a limited amount of energy to expend in a day and must therefore learn to prioritize expending it on activities and relationships that give us fulfillment and feel meaningful.",
+  "explanation": "We possess four types of 'coins' to invest daily: Practical, Intellectual, Emotional, and Physical. Since our daily budget is finite, overinvesting leads to feelings of hurt, frustration, disappointment, emotional depletion, and resentment. Remedying overinvestment requires either communicating/negotiating, lowering the investment, or accepting 'it is what it is'.",
+  "relatedAnchors": [
+    "Purpose",
+    "Meaning",
+    "Resilience",
+    "Emotional Regulation"
+  ],
+  "relatedSessions": [5, 6],
+  "foundersAttribution": {
+    "founders": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "quotes": [
+      "We have a limited amount of energy to expend in a day... goals inform the strategy (the investment of coins)."
+    ]
+  }
+}

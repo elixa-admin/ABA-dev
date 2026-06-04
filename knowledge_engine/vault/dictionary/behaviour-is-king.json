@@ -1,0 +1,23 @@
+{
+  "id": "behaviour-is-king",
+  "name": "Behaviour is King",
+  "definition": "The core ABA principle asserting that emotional and cognitive states only change through corrective life experiences created by actions, rather than cognitive insight alone.",
+  "explanation": "Behaviour is the primary variable that a patient can consciously control, even when triggered into high-arousal states (Orange, Red, Black). Implementing disciplined actions aligned with a structured plan (Blueprint + Discipline = Results) is what ultimately retrains and corrects maladaptive core beliefs.",
+  "relatedAnchors": [
+    "Purpose",
+    "Meaning",
+    "Resilience",
+    "Emotional Regulation"
+  ],
+  "relatedSessions": [4, 5, 12],
+  "foundersAttribution": {
+    "founders": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "quotes": [
+      "Behaviour is what you can control (even when triggered in an Orange, Red, Black State).",
+      "Emotions only shift through corrective experiences created by actions."
+    ]
+  }
+}

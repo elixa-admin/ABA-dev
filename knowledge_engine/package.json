@@ -1,0 +1,13 @@
+{
+  "name": "anchored-knowledge-engine",
+  "version": "0.1.0",
+  "description": "Knowledge Enrichment Engine for Anchor-Based Approach (ABA)",
+  "main": "search.js",
+  "type": "module",
+  "scripts": {
+    "validate": "node validate.js",
+    "search": "node search.js"
+  },
+  "author": "",
+  "license": "ISC"
+}

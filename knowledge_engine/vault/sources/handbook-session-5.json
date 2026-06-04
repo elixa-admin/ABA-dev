@@ -1,0 +1,62 @@
+{
+  "metadata": {
+    "id": "handbook-session-5",
+    "title": "Session 5: Coin Theory",
+    "author": "Dr. Hanan Bushkin & Dr. Anthony Townsend",
+    "platform": "Advanced ABA Handbook",
+    "date": "2023-01-01",
+    "url": "",
+    "participants": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "sourceType": "handbook",
+    "abaAuthorityScore": 100
+  },
+  "summary": {
+    "concise": "Introduction to Coin Theory: understanding daily energy as a finite budget of 4 coins (Practical, Intellectual, Emotional, Physical) to prevent overinvestment.",
+    "detailed": "This session outlines the core philosophy that human energy is finite. It categorizes energy into four distinct types of coins and presents principles of investment. It teaches patients how to recognize signs of overinvestment (hurt, frustration, resentment) and provides three practical responses to realign their energy allocation.",
+    "briefing": "Session 5 teaches patients to transition from passive reaction to deliberate behavioral investment. By auditing where their daily energy coins are spent, patients learn to align behavior with their goals, reducing emotional friction and chronic resentment."
+  },
+  "keyConcepts": [
+    {
+      "name": "The 4 Coins",
+      "description": "Practical (daily tasks and execution), Intellectual (mental bandwidth and learning), Emotional (feeling states and relationships), and Physical (bodily stamina and wellness).",
+      "sessionRelevance": 5
+    },
+    {
+      "name": "Overinvestment Metrics",
+      "description": "Indicators that one is expending too many coins without a return, marked by five specific symptoms: hurt, frustration, disappointment, emotional depletion, and resentment.",
+      "sessionRelevance": 5
+    },
+    {
+      "name": "Three Options for Overinvestment",
+      "description": "The only viable paths when overinvesting: 1. Communicate, negotiate, and compromise; 2. Lower your investment; 3. Accept that 'it is what it is'.",
+      "sessionRelevance": 5
+    }
+  ],
+  "keyThemes": [
+    {
+      "theme": "Resilience",
+      "insight": "Building resilience requires guarding daily emotional and physical energy, allocating it strategically rather than reacting to external demands."
+    },
+    {
+      "theme": "Emotional Regulation",
+      "insight": "Resentment and emotional fatigue are warning signals of misallocated behavioral investments."
+    }
+  ],
+  "keyQuotes": [
+    {
+      "text": "We have a limited amount of energy to expend in a day and we should, therefore, learn to prioritise expending energy on activities and relationships that give us fulfilment.",
+      "speaker": "Dr. Hanan Bushkin",
+      "context": "Introduction to Session 5 Coin Theory"
+    }
+  ],
+  "keyStories": [
+    {
+      "title": "The Daily Coin Budget",
+      "type": "metaphor",
+      "narrative": "Every morning you wake up with a fixed stack of coins. You must spend them. If you invest them all in a toxic relationship or an unproductive project, you have zero coins remaining for self-care or meaningful pursuits."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "metadata": {
+    "id": "handbook-session-4",
+    "title": "Session 4: Behaviour is King",
+    "author": "Dr. Hanan Bushkin & Dr. Anthony Townsend",
+    "platform": "Advanced ABA Handbook",
+    "date": "2023-01-01",
+    "url": "",
+    "participants": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "sourceType": "handbook",
+    "abaAuthorityScore": 100
+  },
+  "summary": {
+    "concise": "Explains that behavior is the controllable variable to shift emotions via corrective experiences.",
+    "detailed": "Focuses on behavior as the tool for cognitive restructuring. By performing actions that challenge internal core beliefs, patients compile evidence that disproves negative self-talk. It outlines the formula: Blueprint + Discipline = Results.",
+    "briefing": "Session 4 bridges core beliefs and behavior. Instead of waiting for feelings to change, clients are instructed to focus on execution. Discipline overrides state."
+  },
+  "keyConcepts": [
+    {
+      "name": "Controllable Behaviour",
+      "description": "The understanding that behavior can be controlled even in high emotional stress states (Orange, Red, Black).",
+      "sessionRelevance": 4
+    },
+    {
+      "name": "Blueprint + Discipline = Results",
+      "description": "The core operational formula of ABA: success is a function of a planned blueprint executed with continuous discipline.",
+      "sessionRelevance": 4
+    }
+  ],
+  "keyThemes": [
+    {
+      "theme": "Resilience",
+      "insight": "Resilience is built by acting in accordance with goals rather than acting in accordance with feelings."
+    }
+  ],
+  "keyQuotes": [
+    {
+      "text": "Emotions only shift through corrective experiences created by actions.",
+      "speaker": "Dr. Hanan Bushkin",
+      "context": "Session 4 Lecture notes"
+    }
+  ],
+  "keyStories": [
+    {
+      "title": "The Avoidance Trap",
+      "type": "illustration",
+      "narrative": "A patient avoids speaking in public due to an unhealthy core belief ('I am incompetent'). Cognitive therapy alone does not shift this. Only when the patient stands up and speaks (Behavior), does the corrective experience occur, dissolving the fear."
+    }
+  ]
+}
