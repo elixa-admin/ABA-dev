@@ -250,8 +250,18 @@ export default function SessionWorksheets() {
         </div>
       )}
 
+      {/* Session 6: Escher & The Fence */}
+      {currentSession === 6 && (
+        <Session6EscherWidget />
+      )}
+
+      {/* Session 7: Physiology Calm & Reset Breath Pacer */}
+      {currentSession === 7 && (
+        <Session7CalmWidget />
+      )}
+
       {/* Unhandled Sessions */}
-      {(currentSession !== 1 && currentSession !== 2 && currentSession !== 3 && currentSession !== 5) && (
+      {(currentSession !== 1 && currentSession !== 2 && currentSession !== 3 && currentSession !== 5 && currentSession !== 6 && currentSession !== 7) && (
         <div style={styles.sheetCard}>
           <h3 style={styles.sheetTitle}>Session {currentSession}: General Reflection</h3>
           <p style={styles.sheetDesc}>
@@ -421,3 +431,207 @@ const styles: Record<string, React.CSSProperties> = {
     color: 'var(--color-charcoal)',
   },
 };
+
+import { useEffect, useRef } from 'react';
+
+function Session6EscherWidget() {
+  const [decision, setDecision] = useState('');
+  const [optionA, setOptionA] = useState('');
+  const [optionB, setOptionB] = useState('');
+  const [fenceCost, setFenceCost] = useState('Paralysis, constant anxiety, lack of progression.');
+  const [chosenOption, setChosenOption] = useState<'A' | 'B' | null>(null);
+
+  const handleTakeStand = () => {
+    if (decision && optionA && optionB) {
+      alert(`Decision recorded! You chose Option ${chosenOption} to resolve this loop: "${chosenOption === 'A' ? optionA : optionB}". This will be added to your Blueprint strategy log.`);
+    }
+  };
+
+  return (
+    <div style={styles.sheetCard}>
+      <h3 style={styles.sheetTitle}>Session 6: Escher & The Fence Loop Solver</h3>
+      <p style={styles.sheetDesc}>Address choice paralysis. Sitting on the fence consumes more cognitive energy than picking a side.</p>
+      
+      <div style={styles.form}>
+        <div style={styles.inputGroup}>
+          <label style={styles.label}>What decision/choice loop are you currently stuck on?</label>
+          <input 
+            type="text" 
+            placeholder="e.g. Should I leave my stressful job or stay for security?"
+            value={decision}
+            onChange={(e) => setDecision(e.target.value)}
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.gridTwo}>
+          <div style={styles.inputGroup}>
+            <label style={styles.label}>Option A Path</label>
+            <input 
+              type="text" 
+              placeholder="e.g. Leave job and consult"
+              value={optionA}
+              onChange={(e) => setOptionA(e.target.value)}
+              style={styles.input}
+            />
+          </div>
+          <div style={styles.inputGroup}>
+            <label style={styles.label}>Option B Path</label>
+            <input 
+              type="text" 
+              placeholder="e.g. Stay and negotiate bounds"
+              value={optionB}
+              onChange={(e) => setOptionB(e.target.value)}
+              style={styles.input}
+            />
+          </div>
+        </div>
+
+        <div style={styles.inputGroup}>
+          <label style={styles.label}>What is the cost of NOT choosing (staying on the fence)?</label>
+          <input 
+            type="text"
+            value={fenceCost}
+            onChange={(e) => setFenceCost(e.target.value)}
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.inputGroup}>
+          <label style={styles.label}>Take a Stand: Pick a Path</label>
+          <div style={styles.gridTwo}>
+            <button 
+              type="button" 
+              onClick={() => setChosenOption('A')}
+              style={{
+                ...styles.saveBtn,
+                backgroundColor: chosenOption === 'A' ? 'var(--color-active-primary)' : 'var(--color-neutral-border)',
+                color: chosenOption === 'A' ? '#ffffff' : 'var(--color-charcoal)',
+                marginTop: 0
+              }}
+            >
+              Commit to Option A
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setChosenOption('B')}
+              style={{
+                ...styles.saveBtn,
+                backgroundColor: chosenOption === 'B' ? 'var(--color-active-primary)' : 'var(--color-neutral-border)',
+                color: chosenOption === 'B' ? '#ffffff' : 'var(--color-charcoal)',
+                marginTop: 0
+              }}
+            >
+              Commit to Option B
+            </button>
+          </div>
+        </div>
+
+        <button 
+          onClick={handleTakeStand} 
+          disabled={!decision || !optionA || !optionB || !chosenOption}
+          style={{ ...styles.saveBtn, opacity: (decision && optionA && optionB && chosenOption) ? 1 : 0.5 }}
+        >
+          Resolve Loop & Save Commitment
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function Session7CalmWidget() {
+  const [breathingState, setBreathingState] = useState<'idle' | 'inhale' | 'hold' | 'exhale'>('idle');
+  const [secondsLeft, setSecondsLeft] = useState(4);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (breathingState === 'idle') return;
+
+    timerRef.current = setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          if (breathingState === 'inhale') {
+            setBreathingState('hold');
+            return 4;
+          } else if (breathingState === 'hold') {
+            setBreathingState('exhale');
+            return 4;
+          } else {
+            setBreathingState('inhale');
+            return 4;
+          }
+        }
+        return prev - 1;
+      });
+    }, 1000);
+
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [breathingState]);
+
+  const handleStartCalm = () => {
+    setBreathingState('inhale');
+    setSecondsLeft(4);
+  };
+
+  const handleStopCalm = () => {
+    setBreathingState('idle');
+    if (timerRef.current) clearInterval(timerRef.current);
+  };
+
+  const getBreatheLabel = () => {
+    switch (breathingState) {
+      case 'inhale': return 'Breathe In...';
+      case 'hold': return 'Hold...';
+      case 'exhale': return 'Exhale...';
+      case 'idle':
+      default:
+        return 'Ready to Calm?';
+    }
+  };
+
+  const getCircleScale = () => {
+    if (breathingState === 'inhale') return 1.3;
+    if (breathingState === 'hold') return 1.3;
+    if (breathingState === 'exhale') return 1.0;
+    return 1.1;
+  };
+
+  return (
+    <div style={styles.sheetCard}>
+      <h3 style={styles.sheetTitle}>Session 7: Sensory Physiology Calm Reset</h3>
+      <p style={styles.sheetDesc}>Use the box-breathing visual pacer to reset physical escalation indicators (Red/Black zones) back to White.</p>
+      
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem', padding: '1rem 0' }}>
+        
+        {/* Interactive Breathing circle */}
+        <div style={{
+          width: '120px',
+          height: '120px',
+          borderRadius: '50%',
+          backgroundColor: breathingState === 'idle' ? 'var(--color-bg-sand)' : breathingState === 'inhale' ? '#FFF2E6' : breathingState === 'hold' ? '#FEF7DE' : '#EBF3EB',
+          border: '2px solid var(--color-neutral-border)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          transform: `scale(${getCircleScale()})`,
+          transition: 'all 4s linear',
+          boxShadow: '0 4px 10px rgba(0,0,0,0.05)'
+        }}>
+          <span style={{ fontSize: '0.9rem', fontWeight: 700, color: 'var(--color-charcoal)' }}>{getBreatheLabel()}</span>
+          {breathingState !== 'idle' && <span style={{ fontSize: '1.5rem', fontWeight: 800, marginTop: '0.25rem' }}>{secondsLeft}</span>}
+        </div>
+
+        <div style={{ display: 'flex', gap: '0.75rem' }}>
+          {breathingState === 'idle' ? (
+            <button onClick={handleStartCalm} style={styles.saveBtn}>Start Pacer</button>
+          ) : (
+            <button onClick={handleStopCalm} style={{ ...styles.saveBtn, backgroundColor: 'var(--aba-state-red)', color: 'var(--color-charcoal)' }}>Stop Pacer</button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
