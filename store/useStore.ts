@@ -1,5 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { db, auth } from '@/lib/firebase';
+import { doc, setDoc } from 'firebase/firestore';
 
 export type EmotionalState = 'white' | 'yellow' | 'orange' | 'red' | 'black';
 export type StrategyStatus = 'working' | 'not_working' | 'not_now' | 'in_progress';
@@ -22,6 +24,7 @@ export interface DailyEntry {
   strategyStatuses: Record<string, StrategyStatus>;
   notes?: string;
   createdAt: string;
+  synced?: boolean;
 }
 
 export interface TriggerLog {
@@ -34,6 +37,7 @@ export interface TriggerLog {
   physiology: string;
   reaction: string;
   isReasonable: boolean;
+  synced?: boolean;
 }
 
 export interface CoreBeliefsState {
@@ -88,11 +92,12 @@ interface AnchoredState {
   addTriggerLog: (log: Omit<TriggerLog, 'id' | 'dateLogged'>) => void;
   saveCoreBeliefs: (beliefs: CoreBeliefsState) => void;
   saveCoinAllocation: (coins: CoinAllocation) => void;
+  syncOfflineData: () => Promise<void>;
 }
 
 export const useStore = create<AnchoredState>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       currentSession: 1,
       scores: {
         workCareer: 5,
@@ -120,28 +125,45 @@ export const useStore = create<AnchoredState>()(
         })),
 
       setEmotionalState: (emotionalState) => set({ emotionalState }),
-
+      
       addStrategy: (anchorId, description, targetFrequency) =>
-        set((state) => ({
-          strategies: [
-            ...state.strategies,
-            {
-              id: Math.random().toString(36).substring(2, 9),
-              anchorId,
-              description,
-              targetFrequency,
-              status: 'active',
-              createdAt: new Date().toISOString(),
-            },
-          ],
-        })),
+        set((state) => {
+          const newStrategy: Strategy = {
+            id: Math.random().toString(36).substring(2, 9),
+            anchorId,
+            description,
+            targetFrequency,
+            status: 'active',
+            createdAt: new Date().toISOString(),
+          };
+          
+          const updated = [...state.strategies, newStrategy];
+          
+          // Background sync for strategies if logged in
+          const user = auth.currentUser;
+          if (user && navigator.onLine) {
+            setDoc(doc(db, 'users', user.uid, 'blueprints', newStrategy.id), newStrategy)
+              .catch(err => console.warn("Failed to sync strategy to Firestore:", err));
+          }
+
+          return { strategies: updated };
+        }),
 
       archiveStrategy: (id) =>
-        set((state) => ({
-          strategies: state.strategies.map((strat) =>
-            strat.id === id ? { ...strat, status: 'archived' } : strat
-          ),
-        })),
+        set((state) => {
+          const updated = state.strategies.map((strat) =>
+            strat.id === id ? { ...strat, status: 'archived' as const } : strat
+          );
+
+          const archivedStrat = updated.find(s => s.id === id);
+          const user = auth.currentUser;
+          if (user && archivedStrat && navigator.onLine) {
+            setDoc(doc(db, 'users', user.uid, 'blueprints', id), archivedStrat)
+              .catch(err => console.warn("Failed to sync archived strategy:", err));
+          }
+
+          return { strategies: updated };
+        }),
 
       saveDailyEntry: (anchorRatings, emotionalState, strategyStatuses, notes, subAnchorRatings) =>
         set((state) => {
@@ -155,34 +177,103 @@ export const useStore = create<AnchoredState>()(
             strategyStatuses,
             notes,
             createdAt: new Date().toISOString(),
+            synced: false
           };
 
-          // Filter out existing entry for today to avoid duplicate entries
           const filteredEntries = state.dailyEntries.filter((entry) => entry.date !== dateStr);
+          const updatedEntries = [...filteredEntries, newEntry];
+
+          // Try sync
+          const user = auth.currentUser;
+          if (user && navigator.onLine) {
+            newEntry.synced = true;
+            setDoc(doc(db, 'users', user.uid, 'diaries', newEntry.id), newEntry)
+              .catch(() => {
+                newEntry.synced = false;
+              });
+          }
 
           return {
-            dailyEntries: [...filteredEntries, newEntry],
-            // Align current scores with logged ratings
+            dailyEntries: updatedEntries,
             scores: { ...state.scores, ...anchorRatings },
             emotionalState,
           };
         }),
 
       addTriggerLog: (log) =>
-        set((state) => ({
-          triggerLogs: [
-            ...state.triggerLogs,
-            {
-              ...log,
-              id: Math.random().toString(36).substring(2, 9),
-              dateLogged: new Date().toISOString().split('T')[0],
-            },
-          ],
-        })),
+        set((state) => {
+          const newLog: TriggerLog = {
+            ...log,
+            id: Math.random().toString(36).substring(2, 9),
+            dateLogged: new Date().toISOString().split('T')[0],
+            synced: false
+          };
 
-      saveCoreBeliefs: (coreBeliefs) => set({ coreBeliefs }),
+          const updatedLogs = [...state.triggerLogs, newLog];
+
+          const user = auth.currentUser;
+          if (user && navigator.onLine) {
+            newLog.synced = true;
+            setDoc(doc(db, 'users', user.uid, 'triggerLogs', newLog.id), newLog)
+              .catch(() => {
+                newLog.synced = false;
+              });
+          }
+
+          return { triggerLogs: updatedLogs };
+        }),
+
+      saveCoreBeliefs: (coreBeliefs) =>
+        set((state) => {
+          const user = auth.currentUser;
+          if (user && navigator.onLine) {
+            setDoc(doc(db, 'users', user.uid, 'worksheets', 'coreBeliefs'), coreBeliefs)
+              .catch(err => console.warn("Failed to sync core beliefs:", err));
+          }
+          return { coreBeliefs };
+        }),
       
-      saveCoinAllocation: (coinAllocation) => set({ coinAllocation }),
+      saveCoinAllocation: (coinAllocation) =>
+        set((state) => {
+          const user = auth.currentUser;
+          if (user && navigator.onLine) {
+            setDoc(doc(db, 'users', user.uid, 'worksheets', 'coinAllocation'), coinAllocation)
+              .catch(err => console.warn("Failed to sync coin allocation:", err));
+          }
+          return { coinAllocation };
+        }),
+
+      syncOfflineData: async () => {
+        const state = get();
+        const user = auth.currentUser;
+        if (!user || !navigator.onLine) return;
+
+        // Sync unsynced diaries
+        const unsyncedDiaries = state.dailyEntries.filter(e => !e.synced);
+        for (const entry of unsyncedDiaries) {
+          try {
+            await setDoc(doc(db, 'users', user.uid, 'diaries', entry.id), { ...entry, synced: true });
+            set((state) => ({
+              dailyEntries: state.dailyEntries.map(e => e.id === entry.id ? { ...e, synced: true } : e)
+            }));
+          } catch (e) {
+            console.warn("Failed to flush offline diary:", e);
+          }
+        }
+
+        // Sync unsynced triggers
+        const unsyncedTriggers = state.triggerLogs.filter(t => !t.synced);
+        for (const log of unsyncedTriggers) {
+          try {
+            await setDoc(doc(db, 'users', user.uid, 'triggerLogs', log.id), { ...log, synced: true });
+            set((state) => ({
+              triggerLogs: state.triggerLogs.map(t => t.id === log.id ? { ...t, synced: true } : t)
+            }));
+          } catch (e) {
+            console.warn("Failed to flush offline trigger:", e);
+          }
+        }
+      }
     }),
     {
       name: 'anchored-store', // localStorage item key

@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper checks
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Check if there is an active pairing between practitioner and patient
+    function isPairedPractitioner(patientId) {
+      return isAuthenticated() && 
+        exists(/databases/$(database)/documents/pairings/$(request.auth.uid + '_' + patientId)) ||
+        exists(/databases/$(database)/documents/pairings/$(patientId + '_' + request.auth.uid));
+    }
+
+    // User profile matching rules
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+      // Paired practitioners can view basic profile data of their clients
+      allow read: if isAuthenticated() && isPairedPractitioner(userId);
+    }
+    
+    // Pairing relationship matching rules
+    match /pairings/{pairingId} {
+      allow read: if isAuthenticated() && (
+        resource.data.patientUid == request.auth.uid || 
+        resource.data.practitionerUid == request.auth.uid
+      );
+      // Writable/deletable by the patient to start/end pairing
+      allow create, delete: if isAuthenticated() && (
+        request.resource.data.patientUid == request.auth.uid ||
+        resource.data.patientUid == request.auth.uid
+      );
+      // Writable by the practitioner to accept a pairing
+      allow update: if isAuthenticated() && resource.data.practitionerUid == request.auth.uid;
+    }
+
+    // Patient diary entries & trigger logs security
+    match /users/{patientId}/diaries/{diaryId} {
+      allow read, write: if isOwner(patientId);
+      allow read: if isPairedPractitioner(patientId);
+    }
+    
+    match /users/{patientId}/triggerLogs/{logId} {
+      allow read, write: if isOwner(patientId);
+      allow read: if isPairedPractitioner(patientId);
+    }
+    
+    match /users/{patientId}/blueprints/{blueprintId} {
+      allow read, write: if isOwner(patientId);
+      allow read: if isPairedPractitioner(patientId);
+    }
+  }
+}
