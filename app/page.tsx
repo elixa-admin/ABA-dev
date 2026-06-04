@@ -5,9 +5,11 @@ import { useStore, EmotionalState, Strategy } from '../store/useStore';
 import AnchorWheel from '../components/AnchorWheel';
 import DailyDiaryLog from '../components/DailyDiaryLog';
 import TriggerWizard from '../components/TriggerWizard';
+import SessionWorksheets from '../components/SessionWorksheets';
+import AdminConsole from '../components/AdminConsole';
 import { ShieldCheck, Plus, Check, Eye } from 'lucide-react';
 
-type TabId = 'wheel' | 'blueprint' | 'wizard';
+type TabId = 'wheel' | 'blueprint' | 'wizard' | 'worksheets' | 'admin';
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState<TabId>('wheel');
@@ -84,6 +86,18 @@ export default function Home() {
           style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'wizard' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'wizard' ? 700 : 400 }}
         >
           Triage Wizard
+        </button>
+        <button 
+          onClick={() => setActiveTab('worksheets')}
+          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'worksheets' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'worksheets' ? 700 : 400 }}
+        >
+          Worksheets
+        </button>
+        <button 
+          onClick={() => setActiveTab('admin')}
+          style={{ ...styles.tabBtn, borderBottomColor: activeTab === 'admin' ? 'var(--color-sage)' : 'transparent', fontWeight: activeTab === 'admin' ? 700 : 400 }}
+        >
+          Admin Console
         </button>
       </nav>
 
@@ -291,6 +305,8 @@ export default function Home() {
             )}
           </div>
         )}
+        {activeTab === 'worksheets' && <SessionWorksheets />}
+        {activeTab === 'admin' && <AdminConsole />}
 
       </div>
 

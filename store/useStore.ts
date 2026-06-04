@@ -36,6 +36,29 @@ export interface TriggerLog {
   isReasonable: boolean;
 }
 
+export interface CoreBeliefsState {
+  viewOfSelfUnhealthy: string;
+  viewOfOthersUnhealthy: string;
+  viewOfWorldUnhealthy: string;
+  viewOfFutureUnhealthy: string;
+  viewOfLifeUnhealthy: string;
+  mentorBeliefs: string;
+  createdExperiences: string;
+  doRulesForSafety: string;
+  avoidRulesForSafety: string;
+  doRulesForAcceptance: string;
+  avoidRulesForAcceptance: string;
+}
+
+export interface CoinAllocation {
+  practical: number;
+  intellectual: number;
+  emotional: number;
+  physical: number;
+  overinvestmentIndicator: string;
+  lowerInvestmentStrategy: string;
+}
+
 interface AnchoredState {
   currentSession: number;
   scores: Record<string, number>;
@@ -43,6 +66,8 @@ interface AnchoredState {
   strategies: Strategy[];
   dailyEntries: DailyEntry[];
   triggerLogs: TriggerLog[];
+  coreBeliefs: CoreBeliefsState | null;
+  coinAllocation: CoinAllocation | null;
   
   // Actions
   setSession: (session: number) => void;
@@ -61,6 +86,8 @@ interface AnchoredState {
   ) => void;
 
   addTriggerLog: (log: Omit<TriggerLog, 'id' | 'dateLogged'>) => void;
+  saveCoreBeliefs: (beliefs: CoreBeliefsState) => void;
+  saveCoinAllocation: (coins: CoinAllocation) => void;
 }
 
 export const useStore = create<AnchoredState>()(
@@ -82,6 +109,8 @@ export const useStore = create<AnchoredState>()(
       strategies: [],
       dailyEntries: [],
       triggerLogs: [],
+      coreBeliefs: null,
+      coinAllocation: null,
 
       setSession: (session) => set({ currentSession: session }),
       
@@ -150,6 +179,10 @@ export const useStore = create<AnchoredState>()(
             },
           ],
         })),
+
+      saveCoreBeliefs: (coreBeliefs) => set({ coreBeliefs }),
+      
+      saveCoinAllocation: (coinAllocation) => set({ coinAllocation }),
     }),
     {
       name: 'anchored-store', // localStorage item key
