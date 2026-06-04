@@ -1,0 +1,20 @@
+{
+  "id": "five-emotional-states",
+  "name": "Five Emotional States",
+  "definition": "A 5-level color-coded hierarchy used in ABA to represent a patient's immediate emotional and physiological state.",
+  "explanation": "The states are categorized as: 1. White (Calm, open, objective); 2. Yellow (Mindful, slightly elevated but reflective); 3. Orange (Stressed, hyper-vigilant, feeling pressure); 4. Red (Reactive, impulsive, high emotion, low reason); 5. Black (Shutdown, depressive, low energy, non-communicative). Tracking these daily allows patients and practitioners to visualize triggers and emotional baseline fluctuation patterns.",
+  "relatedAnchors": [
+    "Emotional Regulation",
+    "Resilience"
+  ],
+  "relatedSessions": [1, 5, 12],
+  "foundersAttribution": {
+    "founders": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "quotes": [
+      "When triggered in an Orange, Red, Black state, please write down the trigger, thoughts, emotions, physiological response, and reactions."
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "id": "handbook-session-1",
+    "title": "Session 1: The 5 Emotional States",
+    "author": "Dr. Hanan Bushkin & Dr. Anthony Townsend",
+    "platform": "Advanced ABA Handbook",
+    "date": "2023-01-01",
+    "url": "",
+    "participants": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "sourceType": "handbook",
+    "abaAuthorityScore": 100
+  },
+  "summary": {
+    "concise": "Introduces the 5 color-coded emotional states and baseline history/expectations taking.",
+    "detailed": "Covers baseline history taking, goal and expectation setting, and introducing the 9 core skills and 9 anchors. Focuses on teaching the 5 Emotional States (White, Yellow, Orange, Red, Black) and assigning the first trigger log homework.",
+    "briefing": "Session 1 initiates the therapeutic relationship. By defining the 5 Emotional States, patients learn to categorise arousal. Homework requires logging triggers, reactions, and assessing if reactions are Reasonable (R) or Unreasonable (U)."
+  },
+  "keyConcepts": [
+    {
+      "name": "History Taking & Goal Setting",
+      "description": "Mapping where the client's life journey has taken them and setting goals to inform therapeutic strategy.",
+      "sessionRelevance": 1
+    },
+    {
+      "name": "5 Emotional States",
+      "description": "White (calm), Yellow (mindful), Orange (stressed), Red (reactive), and Black (shutdown).",
+      "sessionRelevance": 1
+    },
+    {
+      "name": "Trigger Log",
+      "description": "Logging trigger type (internal/external), thought, emotions, physiological response, and reactions during distress.",
+      "sessionRelevance": 1
+    }
+  ],
+  "keyThemes": [
+    {
+      "theme": "Emotional Regulation",
+      "insight": "Categorizing feelings into standard color codes reduces the overwhelm of high-arousal states."
+    }
+  ],
+  "keyQuotes": [
+    {
+      "text": "The information in history taking should be informed by the anchor system; the therapist should look out for core beliefs that reveal themselves.",
+      "speaker": "Dr. Hanan Bushkin",
+      "context": "Session 1 Guide for therapists"
+    }
+  ],
+  "keyStories": [
+    {
+      "title": "Reasonable vs Unreasonable assessment",
+      "type": "illustration",
+      "narrative": "When triggered, patients assess whether their response was (R)easonable or (U)nreasonable within their context. This develops self-distancing and reflective capacity."
+    }
+  ]
+}

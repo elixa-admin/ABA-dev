@@ -1,0 +1,58 @@
+{
+  "metadata": {
+    "id": "handbook-sessions-2-3",
+    "title": "Sessions 2 & 3: Core Beliefs",
+    "author": "Dr. Hanan Bushkin & Dr. Anthony Townsend",
+    "platform": "Advanced ABA Handbook",
+    "date": "2023-01-01",
+    "url": "",
+    "participants": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "sourceType": "handbook",
+    "abaAuthorityScore": 100
+  },
+  "summary": {
+    "concise": "Explains how core beliefs shape actions, how they are reinforced, and the cycle of behavior calibration.",
+    "detailed": "Teaches that core beliefs are generalizations from intense experiences. Examines cognitive dissonance, the Barnum Effect, and the cycle of behavior calibration. Homework includes auditing unhealthy beliefs about oneself, others, the world, and the future.",
+    "briefing": "Sessions 2 & 3 explore the internal cognitive map. Instead of reflecting on the past to find insights, clients focus on generating new experiences in the here-and-now to falsify unhealthy core beliefs."
+  },
+  "keyConcepts": [
+    {
+      "name": "Cognitive Dissonance",
+      "description": "The discomfort felt when holding contradictory beliefs, which often causes individuals to reject new experiences that clash with existing core beliefs.",
+      "sessionRelevance": 2
+    },
+    {
+      "name": "The Barnum Effect",
+      "description": "The psychological phenomenon where individuals believe generic personality descriptions apply specifically to them, explaining how people adopt unhealthy labels.",
+      "sessionRelevance": 3
+    },
+    {
+      "name": "Safety Rules Formulation",
+      "description": "Formulating rules for safety, acceptance, and preventing rejection. Formatted as: 'For me to feel safe, I have to ensure that I (Do/Avoid) X.'",
+      "sessionRelevance": 3
+    }
+  ],
+  "keyThemes": [
+    {
+      "theme": "Identity",
+      "insight": "Identity is formed by the generalization of past experiences, but is re-calibrated dynamically in the present through behavior."
+    }
+  ],
+  "keyQuotes": [
+    {
+      "text": "Core beliefs are created through life experiences and they are challenged and ultimately change through life experiences.",
+      "speaker": "Dr. Anthony Townsend",
+      "context": "Session 2 Lecture notes"
+    }
+  ],
+  "keyStories": [
+    {
+      "title": "The Safety rules trap",
+      "type": "case_study",
+      "narrative": "A patient believes 'I must avoid showing any weakness to be accepted.' This avoidance rule prevents them from forming deep, authentic connections, keeping them trapped in isolation."
+    }
+  ]
+}

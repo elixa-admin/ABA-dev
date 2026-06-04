@@ -1,0 +1,22 @@
+{
+  "id": "core-beliefs",
+  "name": "Core Beliefs",
+  "definition": "The meta-cognitions and internal working models that guide how individuals view themselves, others, the world, and the future.",
+  "explanation": "Core beliefs are formed through past life experiences and generalized based on emotional intensity. Changing them requires creating new corrective experiences in the here-and-now. Cognitive dissonance often defends old beliefs, but consistent behavior calibration (confronting avoidances and controls) creates the experiences that build healthy core beliefs.",
+  "relatedAnchors": [
+    "Identity",
+    "Meaning",
+    "Relationships",
+    "Growth"
+  ],
+  "relatedSessions": [2, 3, 4],
+  "foundersAttribution": {
+    "founders": [
+      "Dr. Hanan Bushkin",
+      "Dr. Anthony Townsend"
+    ],
+    "quotes": [
+      "Core beliefs are created through life experiences and they are challenged and ultimately change through life experiences."
+    ]
+  }
+}
