@@ -195,6 +195,23 @@ export default function PractitionerDashboard() {
     }).join(' ');
   }, [selectedClient]);
 
+  const baselineRadarPoints = React.useMemo(() => {
+    if (!selectedClient) return '';
+    const keys = Object.keys(selectedClient.scores);
+    const center = 100;
+    const maxRadius = 70;
+    
+    return keys.map((key, i) => {
+      const angle = (i * 2 * Math.PI) / keys.length - Math.PI / 2;
+      // Fixed intake baseline score of 4.5 across anchors to highlight progress
+      const val = 4.5;
+      const radius = (val / 10) * maxRadius;
+      const x = center + radius * Math.cos(angle);
+      const y = center + radius * Math.sin(angle);
+      return `${x},${y}`;
+    }).join(' ');
+  }, [selectedClient]);
+
   const linePoints = React.useMemo(() => {
     if (!selectedClient) return '';
     const width = 400;
@@ -314,10 +331,25 @@ export default function PractitionerDashboard() {
                   <h2 style={styles.profileName}>{selectedClient.name}</h2>
                   <p style={styles.profileMeta}>Age: {selectedClient.age} • Pairing Code: <code>{selectedClient.pairingCode}</code></p>
                 </div>
-                <div style={{ ...styles.stateBadge, backgroundColor: `var(--aba-state-${selectedClient.currentState})` }}>
-                  <span style={{ color: selectedClient.currentState === 'black' ? '#ffffff' : 'var(--color-charcoal)', fontWeight: 700 }}>
-                    State: {selectedClient.currentState.toUpperCase()}
-                  </span>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                  <button onClick={() => window.print()} style={{
+                    backgroundColor: 'transparent',
+                    border: '1.5px solid var(--color-active-primary)',
+                    color: 'var(--color-active-primary)',
+                    borderRadius: '8px',
+                    padding: '0.5rem 1rem',
+                    fontSize: '0.8125rem',
+                    fontWeight: 600,
+                    cursor: 'pointer',
+                    transition: 'all 0.2s ease',
+                  }}>
+                    Print Clinical Report
+                  </button>
+                  <div style={{ ...styles.stateBadge, backgroundColor: `var(--aba-state-${selectedClient.currentState})` }}>
+                    <span style={{ color: selectedClient.currentState === 'black' ? '#ffffff' : 'var(--color-charcoal)', fontWeight: 700 }}>
+                      State: {selectedClient.currentState.toUpperCase()}
+                    </span>
+                  </div>
                 </div>
               </div>
             </section>
@@ -341,6 +373,15 @@ export default function PractitionerDashboard() {
                       strokeDasharray="2,2"
                     />
                   ))}
+                  
+                  {/* Intake Baseline Polygon (Orange, dashed) */}
+                  <polygon 
+                    points={baselineRadarPoints} 
+                    fill="none" 
+                    stroke="var(--color-sunrise-orange)" 
+                    strokeWidth="1.5"
+                    strokeDasharray="3,3"
+                  />
                   
                   {/* Radar Polygon */}
                   <polygon 
@@ -375,6 +416,16 @@ export default function PractitionerDashboard() {
                     );
                   })}
                 </svg>
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '1rem', fontSize: '0.75rem', marginTop: '-0.5rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <span style={{ display: 'inline-block', width: '12px', height: '12px', backgroundColor: 'hsla(142, 35%, 45%, 0.2)', border: '1.5px solid var(--color-active-primary)', borderRadius: '3px' }} />
+                  <span>Current Calibration</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
+                  <span style={{ display: 'inline-block', width: '12px', height: '12px', border: '1.5px dashed var(--color-sunrise-orange)', borderRadius: '3px' }} />
+                  <span>Intake Baseline</span>
+                </div>
               </div>
             </section>
 
