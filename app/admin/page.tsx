@@ -67,6 +67,16 @@ export default function AdminControlTower() {
   const [tips, setTips] = useState(mockTips);
   const [editingTipId, setEditingTipId] = useState<string | null>(null);
   const [editingTipText, setEditingTipText] = useState('');
+  
+  // HPCSA pending validation queue
+  const [pendingPsychs, setPendingPsychs] = useState([
+    { id: 'p1', name: 'Dr. Jane Mthembu', license: 'PS 0148821', email: 'jane.m@clinic.co.za', status: 'pending' },
+    { id: 'p2', name: 'Dr. Alan Bernstein', license: 'PS 0092147', email: 'bernstein@counsel.org', status: 'pending' }
+  ]);
+
+  const handleApprovePsych = (id: string) => {
+    setPendingPsychs(prev => prev.map(p => p.id === id ? { ...p, status: 'approved' } : p));
+  };
 
   const toggleFlag = (id: string) => {
     setFlags(prev => prev.map(f => f.id === id ? { ...f, enabled: !f.enabled } : f));
@@ -155,6 +165,32 @@ export default function AdminControlTower() {
               <span style={styles.statLabel}>Active Pairings</span>
               <span style={styles.statValue}>19</span>
               <span style={styles.statDelta}>2 pending approval</span>
+            </div>
+
+            {/* HPCSA Practitioner Verification Queue */}
+            <div style={{ ...styles.card, gridColumn: 'span 4' }}>
+              <h3 style={styles.cardTitle}>Practitioner Verification Queue (HPCSA Gates)</h3>
+              <p style={styles.cardSubtitle}>Approve registered license numbers to activate practitioner pairing capability.</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginTop: '0.5rem' }}>
+                {pendingPsychs.filter(p => p.status === 'pending').length > 0 ? (
+                  pendingPsychs.filter(p => p.status === 'pending').map(psych => (
+                    <div key={psych.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--color-bg-sand)', padding: '0.875rem 1.25rem', borderRadius: '14px', border: '1px solid var(--color-neutral-border)' }}>
+                      <div>
+                        <span style={{ fontSize: '0.9375rem', fontWeight: 700, color: 'var(--color-charcoal)' }}>{psych.name}</span>
+                        <span style={{ fontSize: '0.75rem', color: 'var(--color-charcoal-light)', display: 'block', marginTop: '0.125rem' }}>License: <code>{psych.license}</code> • Email: {psych.email}</span>
+                      </div>
+                      <button 
+                        onClick={() => handleApprovePsych(psych.id)}
+                        style={{ backgroundColor: 'var(--color-active-primary)', color: '#ffffff', border: 'none', borderRadius: '8px', padding: '0.5rem 1rem', fontSize: '0.8125rem', fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        Approve License
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <p style={{ fontSize: '0.875rem', color: 'var(--color-charcoal-light)', fontStyle: 'italic' }}>No pending practitioner licenses in queue.</p>
+                )}
+              </div>
             </div>
 
             {/* DB Sync Activity */}
