@@ -1,0 +1,29 @@
+{
+  "frameworks": {
+    "goal_first": {
+      "exercises": [
+        "daily_calibration_grid",
+        "trigger_log"
+      ],
+      "guidance": "user_in_yellow"
+    },
+    "coin_theory": {
+      "exercises": [
+        "coin_audit"
+      ],
+      "guidance": "user_in_orange"
+    },
+    "sensory_physiology": {
+      "exercises": [
+        "sensory_regulation_protocol"
+      ],
+      "guidance": "user_in_red"
+    },
+    "51_49_rule": {
+      "exercises": [
+        "decision_loop_breaker"
+      ],
+      "guidance": "user_in_decision_loop"
+    }
+  }
+}

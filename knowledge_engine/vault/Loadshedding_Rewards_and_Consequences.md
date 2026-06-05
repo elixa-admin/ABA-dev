@@ -22,7 +22,39 @@ This document synthesizes key clinical takeaways and transcript concepts from Dr
 * **Daily Calibration Grid**: Documenting anchor ratings across work, family, health, and social connections.
 * **The 51/49 Split**: Forcing choices on fence-sitting conflicts to prevent decision fatigue.
 
+
+## Expanded Concept: The Coin Theory (Energy Boundaries)
+
+### 1. Definition
+A framework modeling human cognitive and physiological energy as a daily fixed budget of 40 coins, distributed across four dimensions: Practical, Intellectual, Emotional, and Physical.
+
+### 2. Why It Matters
+It sets healthy relational and lifestyle boundaries, preventing overinvestment that leads to physical exhaustion and resentment.
+
+### 3. Common Symptoms or Manifestations
+Burnout, relational frustration ('I do everything for everyone'), fatigue, and a sudden drop in emotional regulation.
+
+### 4. Practical Application
+Evaluate active commitments daily. Reallocate coins away from overinvested areas (e.g., spending 35 coins on emotional worry at work) to restore equilibrium.
+
+### 5. Common Mistakes
+Treating energy as infinite and ignoring warning signs of depletion until a reactive crash occurs.
+
+### 6. Related Concepts
+Sunken Cost Syndrome, Quality vs Quantity
+
+### 7. Supporting Episodes
+Sunken Cost Syndrome; Loadshedding: Rewards & Consequences
+
+### 8. Supporting Quotations
+* *"Know which situations you can and can't control, and allocate your coins accordingly."*
+
+### 9. Suggested Companion Prompts
+* "How many of your 40 daily energy coins are currently being spent on this concern?"
+* "Where can we withdraw 5 coins from today to give yourself some breathing room?"
+
 ---
+
 
 ### JSON Metadata
 ```json

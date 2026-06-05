@@ -22,7 +22,39 @@ This document synthesizes key clinical takeaways and transcript concepts from Dr
 * **Daily Calibration Grid**: Documenting anchor ratings across work, family, health, and social connections.
 * **The 51/49 Split**: Forcing choices on fence-sitting conflicts to prevent decision fatigue.
 
+
+## Expanded Concept: Frameworks and Blueprints
+
+### 1. Definition
+The structured, behavioral systems that serve as guidance maps, replacing unstable emotional motivations with disciplined, predictable schedules.
+
+### 2. Why It Matters
+Motivation is variable and unreliable. Having a concrete blueprint ensures that actions are maintained even during states of distress.
+
+### 3. Common Symptoms or Manifestations
+Relying on 'feeling inspired' to get work done, stopping habits when sad, or feeling lost during life transitions.
+
+### 4. Practical Application
+Construct a weekly schedule grid containing non-negotiable target frequencies for key life anchors.
+
+### 5. Common Mistakes
+Designing overly complex blueprints that are impossible to maintain, leading to early abandonment.
+
+### 6. Related Concepts
+Goal First, Strategy Second; Behavioral Actions
+
+### 7. Supporting Episodes
+Frameworks & Blueprints; Introducing Dr Hanan Bushkin
+
+### 8. Supporting Quotations
+* *"Medication and therapy are not enough without behavioral frameworks and blueprints."*
+
+### 9. Suggested Companion Prompts
+* "Let's look at your blueprint. What is the single non-negotiable commitment for this week?"
+* "How can we adjust your current framework to make action independent of how you feel?"
+
 ---
+
 
 ### JSON Metadata
 ```json

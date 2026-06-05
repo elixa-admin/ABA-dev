@@ -1,0 +1,28 @@
+{
+  "exercises": {
+    "daily_calibration_grid": {
+      "inputs": [
+        "scores"
+      ],
+      "completion": "saveDailyEntry"
+    },
+    "coin_audit": {
+      "inputs": [
+        "coinAllocation"
+      ],
+      "completion": "saveCoinAllocation"
+    },
+    "decision_loop_breaker": {
+      "inputs": [
+        "decision"
+      ],
+      "completion": "addTriggerLog"
+    },
+    "sensory_regulation_protocol": {
+      "inputs": [
+        "breathingCycleCount"
+      ],
+      "completion": "setEmotionalState"
+    }
+  }
+}

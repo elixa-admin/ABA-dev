@@ -1,0 +1,24 @@
+{
+  "states": {
+    "white": {
+      "target_arousal": "low",
+      "next_step": "framework_router:goal_first"
+    },
+    "yellow": {
+      "target_arousal": "optimal",
+      "next_step": "framework_router:goal_first"
+    },
+    "orange": {
+      "target_arousal": "elevated",
+      "next_step": "framework_router:coin_theory"
+    },
+    "red": {
+      "target_arousal": "high",
+      "next_step": "framework_router:sensory_physiology"
+    },
+    "black": {
+      "target_arousal": "shutdown",
+      "next_step": "framework_router:sensory_physiology"
+    }
+  }
+}

@@ -49,7 +49,10 @@ export default function LandingPage() {
     <div style={styles.container}>
       {/* Navbar */}
       <nav style={styles.navbar}>
-        <span style={styles.logo}>Anchored</span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <img src="/logo.png" alt="Anchored logo" style={{ width: '40px', height: '40px', borderRadius: '50%' }} />
+          <span style={styles.logo}>Anchored</span>
+        </div>
         <div style={styles.navLinks}>
           <Link href="/login" style={styles.secondaryBtn}>Sign In</Link>
           <Link href="/patient" style={styles.primaryBtn}>Launch App</Link>
@@ -61,7 +64,7 @@ export default function LandingPage() {
         <span style={styles.badge}>
           <Sparkles size={14} style={{ color: 'var(--color-sage)' }} /> Introducing Anchored v0.2
         </span>
-        <h1 style={styles.heroTitle}>Behavior is King.</h1>
+        <h1 style={styles.heroTitle}>Stay Grounded. Keep Growing.</h1>
         <p style={styles.heroSubtitle}>
           Calibrate your life anchors, regulate emotional states, and build structural cognitive resilience using the verified Anchor-Based Approach (ABA) framework.
         </p>
@@ -76,6 +79,36 @@ export default function LandingPage() {
           </Link>
         </div>
       </header>
+
+      {/* ABA Framework Overview Section */}
+      <section style={styles.explainSection}>
+        <div style={styles.explainGrid}>
+          <div style={styles.explainCard}>
+            <h3 style={styles.explainTitle}>What is ABA?</h3>
+            <p style={styles.explainText}>
+              The Anchor-Based Approach (ABA) is a cognitive-behavioral framework designed to ground your mental health in physical action. It focuses on stabilizing 9 core lifelines (anchors) so that temporary feelings don't drive permanent decisions.
+            </p>
+          </div>
+          <div style={styles.explainCard}>
+            <h3 style={styles.explainTitle}>What it Helps With</h3>
+            <p style={styles.explainText}>
+              It systematically resolves choice paralysis (sitting on the fence), identifies self-limiting core beliefs, triages emotional triggers, and structures your day around high-value energy outputs.
+            </p>
+          </div>
+          <div style={styles.explainCard}>
+            <h3 style={styles.explainTitle}>The 4-Week Process</h3>
+            <p style={styles.explainText}>
+              A guided calibration timeline. You start by tracking emotional states and triggers, progress to mapping core safety rules and energy budgets, and finish by constructing a concrete Life Blueprint.
+            </p>
+          </div>
+          <div style={styles.explainCard}>
+            <h3 style={styles.explainTitle}>What to Expect</h3>
+            <p style={styles.explainText}>
+              Approaching life through an active Blueprint builds predictable emotional resilience, clearer interpersonal boundaries, and a discipline-driven sense of life purpose and results.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* Interactive Demo Section */}
       <section style={styles.demoSection}>
@@ -402,5 +435,36 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: '0.8125rem',
     color: 'var(--color-charcoal-light)',
     marginTop: 'auto',
+  },
+  explainSection: {
+    maxWidth: '1200px',
+    width: '100%',
+    margin: '2rem auto 4rem auto',
+    padding: '0 1.5rem',
+  },
+  explainGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+    gap: '1.5rem',
+  },
+  explainCard: {
+    backgroundColor: 'var(--color-surface-white)',
+    border: '1px solid var(--color-neutral-border)',
+    borderRadius: '20px',
+    padding: '1.5rem',
+    boxShadow: '0 4px 12px rgba(11, 34, 72, 0.02)',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.5rem',
+  },
+  explainTitle: {
+    fontSize: '1.125rem',
+    fontWeight: 700,
+    color: 'var(--color-anchor-navy)',
+  },
+  explainText: {
+    fontSize: '0.875rem',
+    color: 'var(--color-charcoal-light)',
+    lineHeight: '1.5',
   },
 };

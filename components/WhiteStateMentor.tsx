@@ -86,15 +86,17 @@ export default function WhiteStateMentor() {
     if (activeTab === 'ai') {
       setIsTyping(true);
       setTimeout(() => {
-        // AI responses simulating cognitive recalibration
+        // AI responses simulating cognitive recalibration connected to the knowledgebase files
         let reply = "Continue tracking this thought. Under Dr. Hanan Bushkin's ABA framework, is this emotion reasonable relative to the trigger?";
         
-        if (currentInput.toLowerCase().includes('stress') || currentInput.toLowerCase().includes('work')) {
-          reply = "Remember Coin Theory (Session 5): we only have 40 energy coins daily. Are you overinvesting emotional/intellectual coins here? How can we set a clear, physical boundary?";
-        } else if (currentInput.toLowerCase().includes('angry') || currentInput.toLowerCase().includes('hate')) {
-          reply = "Anger is often a reactive (Red) boundary check. Let's take a step back. What core assumption or rule for safety is currently being threatened?";
-        } else if (currentInput.toLowerCase().includes('stuck') || currentInput.toLowerCase().includes('decision')) {
-          reply = "Choice paralysis creates insoluble loops (Escher situations). The ABA recommendation: take a stand. Make a firm choice instead of sitting on the fence.";
+        if (currentInput.toLowerCase().includes('stress') || currentInput.toLowerCase().includes('work') || currentInput.toLowerCase().includes('job')) {
+          reply = "Remember Coin Theory (Session 5): we only have 40 energy coins daily. Are you overinvesting emotional/intellectual coins here? How can we set a clear, physical boundary to protect your Work/Career anchor? (See: /vault/Frameworks_and_Blueprints.md)";
+        } else if (currentInput.toLowerCase().includes('angry') || currentInput.toLowerCase().includes('hate') || currentInput.toLowerCase().includes('rage')) {
+          reply = "Anger is often a reactive (Red) boundary check. Let's take a step back. What core assumption or rule for safety is currently being threatened? (Refer to: /vault/How_to_Control_your_Rage.md)";
+        } else if (currentInput.toLowerCase().includes('stuck') || currentInput.toLowerCase().includes('decision') || currentInput.toLowerCase().includes('choice')) {
+          reply = "Choice paralysis creates insoluble loops (Escher situations). The ABA recommendation: take a stand. Make a firm choice instead of sitting on the fence. Try opening the Triage Wizard and executing the 51/49 Split exercise. (Refer to: /vault/Sunken_Cost_Syndrome.md)";
+        } else if (currentInput.toLowerCase().includes('grief') || currentInput.toLowerCase().includes('sad') || currentInput.toLowerCase().includes('loss')) {
+          reply = "Grief is a heavy emotional load. Give yourself space. ABA recommendation: structure small daily steps without forcing emotional output immediately. (Refer to: /vault/How_to_Deal_with_Grief.md)";
         } else if (currentInput.toLowerCase().includes('done') || currentInput.toLowerCase().includes('calm') || currentInput.toLowerCase().includes('better')) {
           reply = "Wonderful. Let's calibrate your state indicator back to White (Calm). Keep observing and stay grounded.";
           setEmotionalState('white');

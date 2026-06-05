@@ -1,56 +1,76 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useStore } from '../store/useStore';
-import { ShieldAlert, RefreshCw, ChevronRight, CheckCircle } from 'lucide-react';
+import { ShieldAlert, RefreshCw, Send, CheckCircle, Bot, User, Sparkles } from 'lucide-react';
 
 interface TriggerWizardProps {
   onComplete?: () => void;
 }
 
+interface ChatMessage {
+  id: string;
+  sender: 'assistant' | 'user';
+  text: string;
+  tip?: string;
+  type?: 'outcome' | 'info';
+}
+
 export default function TriggerWizard({ onComplete }: TriggerWizardProps) {
   const { addTriggerLog } = useStore();
+  const chatEndRef = useRef<HTMLDivElement>(null);
 
-  // Wizard Flow Step:
-  // 1: Trigger logs input (external/internal, thoughts, body feelings)
-  // 2: Emotion name & intensity
-  // 3: Rationality evaluation (R+H vs UR/UH)
-  // 4a: R+H sub-wizard (Control & Value questions)
-  // 4b: UR/UH sub-wizard (Hold protocol instructions + action definition)
-  // 5: Outcome display & Save
-  const [step, setStep] = useState(1);
+  // Flow steps:
+  // 0: Init / source type choice
+  // 1: Source description
+  // 2: Thoughts text
+  // 3: Physiology text
+  // 4: Emotion text
+  // 5: Emotion intensity slider
+  // 6: Reasonability choice (R+H vs UR/UH)
+  // 7a (R+H): Control choice
+  // 7b (R+H & Control): Values choice
+  // 8a (UR/UH): Actual threat
+  // 8b (UR/UH): Coping action
+  // 9: Final Outcome
+  const [currentStep, setCurrentStep] = useState(0);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
 
-  // Form states
-  const [triggerSource, setTriggerSource] = useState('');
+  // Raw states
   const [triggerType, setTriggerType] = useState<'external' | 'internal'>('external');
+  const [triggerSource, setTriggerSource] = useState('');
   const [thought, setThought] = useState('');
   const [physiology, setPhysiology] = useState('');
   const [emotion, setEmotion] = useState('');
   const [emotionIntensity, setEmotionIntensity] = useState(50);
   const [isReasonable, setIsReasonable] = useState<boolean | null>(null);
-  
-  // R+H branch state
   const [canControl, setCanControl] = useState<boolean | null>(null);
   const [alignsWithValues, setAlignsWithValues] = useState<boolean | null>(null);
-
-  // UR/UH branch state
   const [definedThreat, setDefinedThreat] = useState('');
   const [copingAction, setCopingAction] = useState('');
 
-  const handleNext = () => {
-    if (step === 3) {
-      if (isReasonable) {
-        setStep(41); // Move to R+H sub-step
-      } else {
-        setStep(42); // Move to UR/UH sub-step
+  // Input states for current step
+  const [textInput, setTextInput] = useState('');
+
+  // Auto-scroll to bottom of chat
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, currentStep]);
+
+  // Initialize first message
+  useEffect(() => {
+    setMessages([
+      {
+        id: 'welcome',
+        sender: 'assistant',
+        text: "Hi! Let's triage this emotional trigger together. First, is this reaction driven by an external event or an internal thought/memory?",
+        tip: "Clinical Tip: External triggers are objective occurrences (e.g. someone's comment), whereas internal triggers are thoughts, body feelings, or memories that bubble up."
       }
-    } else if (step === 41) {
-      setStep(5); // Move to final outcome
-    } else if (step === 42) {
-      setStep(5);
-    } else {
-      setStep(prev => prev + 1);
-    }
+    ]);
+  }, []);
+
+  const addMessage = (sender: 'assistant' | 'user', text: string, tip?: string, type?: 'outcome' | 'info') => {
+    setMessages(prev => [...prev, { id: Math.random().toString(), sender, text, tip, type }]);
   };
 
   const getOutcome = () => {
@@ -77,6 +97,159 @@ export default function TriggerWizard({ onComplete }: TriggerWizardProps) {
     }
   };
 
+  const handleSourceType = (type: 'external' | 'internal') => {
+    setTriggerType(type);
+    addMessage('user', type === 'external' ? 'External Event / Person' : 'Internal Thought / Memory');
+    
+    // Move to step 1
+    setCurrentStep(1);
+    setTimeout(() => {
+      addMessage(
+        'assistant',
+        "Describe the trigger. What exactly happened?",
+        "Clinical Tip: Keep this description factual and objective. Write 'Urgent email from boss' rather than 'My boss is angry and I am going to fail.'"
+      );
+    }, 300);
+  };
+
+  const handleTextInputSubmit = () => {
+    if (!textInput.trim()) return;
+
+    const val = textInput;
+    setTextInput('');
+
+    addMessage('user', val);
+
+    if (currentStep === 1) {
+      setTriggerSource(val);
+      setCurrentStep(2);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "What immediate thoughts ran through your mind when this happened?",
+          "Clinical Tip: Capture the raw, unfiltered thoughts. We will analyze their helpfulness shortly."
+        );
+      }, 300);
+    } else if (currentStep === 2) {
+      setThought(val);
+      setCurrentStep(3);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "What physiological body reactions did you notice? (e.g. shallow breathing, racing pulse, tightness in chest)",
+          "Clinical Tip: Body reactions tell us about our nervous system's stress state before the mind fully processes it."
+        );
+      }, 300);
+    } else if (currentStep === 3) {
+      setPhysiology(val);
+      setCurrentStep(4);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "Identify the primary emotion you are feeling (e.g. Anxiety, Anger, Guilt, Frustration).",
+          "Clinical Tip: Anger usually protects a boundary rule; Anxiety signals safety or acceptance vulnerabilities."
+        );
+      }, 300);
+    } else if (currentStep === 4) {
+      setEmotion(val);
+      setCurrentStep(5);
+      // Intensity step uses a slider, handled below
+    } else if (currentStep === 81) {
+      setDefinedThreat(val);
+      setCurrentStep(82);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "Define: What can you actually DO about it productively right now?"
+        );
+      }, 300);
+    } else if (currentStep === 82) {
+      setCopingAction(val);
+      setCurrentStep(9);
+      // Wait for outcome rendering
+    }
+  };
+
+  // Step 5: Slider submit
+  const handleIntensitySubmit = () => {
+    addMessage('user', `Intensity level: ${emotionIntensity}%`);
+    setCurrentStep(6);
+    setTimeout(() => {
+      addMessage(
+        'assistant',
+        "Let's calibrate. Is this emotional reaction and interpretation reasonable & helpful in this context?",
+        "Calibration Tip: Ask yourself if a neutral third party would agree the threat is objective and that reacting with this intensity resolves the problem."
+      );
+    }, 300);
+  };
+
+  // Step 6: Reasonability
+  const handleReasonability = (reasonable: boolean) => {
+    setIsReasonable(reasonable);
+    addMessage('user', reasonable ? 'Reasonable + Helpful (R+H)' : 'Unreasonable / Unhelpful (UR/UH)');
+
+    if (reasonable) {
+      setCurrentStep(71);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "Can you control this threat/stressor?",
+          "Clinical Tip: Focus only on what lies inside your sphere of direct control (your actions, your boundaries)."
+        );
+      }, 300);
+    } else {
+      setCurrentStep(81);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "HOLD PROTOCOL ACTIVATED. Since this interpretation is unreasonable or unhelpful, let's calm down. Formulate the ACTUAL core threat in one objective sentence."
+        );
+      }, 300);
+    }
+  };
+
+  // Step 71: Control
+  const handleControl = (control: boolean) => {
+    setCanControl(control);
+    addMessage('user', control ? 'Yes, I can control it' : 'No, I cannot control it');
+
+    if (control) {
+      setCurrentStep(72);
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          "Does taking action align with your core values?",
+          "Clinical Tip: Spending emotional coins is only worth it if the action moves you closer to the kind of person you want to be."
+        );
+      }, 300);
+    } else {
+      // Not controllable -> Flight / Escher
+      setCurrentStep(9);
+    }
+  };
+
+  // Step 72: Values
+  const handleValues = (values: boolean) => {
+    setAlignsWithValues(values);
+    addMessage('user', values ? 'Yes, it aligns with my values' : 'No, it does not align with my values');
+    setCurrentStep(9);
+  };
+
+  // Trigger outcome message when step 9 is reached
+  useEffect(() => {
+    if (currentStep === 9) {
+      const outcome = getOutcome();
+      setTimeout(() => {
+        addMessage(
+          'assistant',
+          `Based on your calibration, the recommended strategy is: ${outcome.type}`,
+          outcome.text,
+          'outcome'
+        );
+      }, 300);
+    }
+  }, [currentStep, isReasonable, canControl, alignsWithValues]);
+
   const handleSave = () => {
     const outcome = getOutcome();
     addTriggerLog({
@@ -92,7 +265,7 @@ export default function TriggerWizard({ onComplete }: TriggerWizardProps) {
   };
 
   const resetWizard = () => {
-    setStep(1);
+    setCurrentStep(0);
     setTriggerSource('');
     setThought('');
     setPhysiology('');
@@ -103,414 +276,324 @@ export default function TriggerWizard({ onComplete }: TriggerWizardProps) {
     setAlignsWithValues(null);
     setDefinedThreat('');
     setCopingAction('');
+    setTextInput('');
+    setMessages([
+      {
+        id: 'welcome',
+        sender: 'assistant',
+        text: "Hi! Let's triage this emotional trigger together. First, is this reaction driven by an external event or an internal thought/memory?",
+        tip: "Clinical Tip: External triggers are objective occurrences (e.g. someone's comment), whereas internal triggers are thoughts, body feelings, or memories that bubble up."
+      }
+    ]);
   };
 
   return (
-    <div style={styles.container}>
+    <div style={styles.wizardContainer}>
       <div style={styles.headerRow}>
-        <h2 style={styles.title}>Trigger Triage Wizard</h2>
-        <button onClick={resetWizard} style={styles.resetBtn} title="Reset">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+          <Sparkles size={20} color="var(--color-sunrise-orange)" />
+          <h2 style={styles.title}>Conversational Trigger Triage</h2>
+        </div>
+        <button onClick={resetWizard} style={styles.resetBtn} title="Reset Triage">
           <RefreshCw size={16} />
+          <span style={{ fontSize: '0.75rem', fontWeight: 600 }}>Restart</span>
         </button>
       </div>
-      
-      {/* Wizard Progress Line */}
-      <div style={styles.progressRow}>
-        <div style={{ ...styles.progressDot, backgroundColor: step >= 1 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressLine, backgroundColor: step >= 2 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressDot, backgroundColor: step >= 2 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressLine, backgroundColor: step >= 3 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressDot, backgroundColor: step >= 3 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressLine, backgroundColor: step >= 41 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
-        <div style={{ ...styles.progressDot, backgroundColor: step >= 5 ? 'var(--color-sage)' : 'var(--color-neutral-border)' }} />
+
+      {/* Chat History Viewport */}
+      <div style={styles.chatViewport}>
+        {messages.map((msg) => {
+          const isAssistant = msg.sender === 'assistant';
+          
+          if (msg.type === 'outcome') {
+            const outcome = getOutcome();
+            return (
+              <div key={msg.id} style={styles.outcomeMessage}>
+                <div style={{ ...styles.outcomeBox, borderLeftColor: outcome.color }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem' }}>
+                    <Bot size={18} color={outcome.color} />
+                    <span style={{ ...styles.outcomeTitle, color: outcome.color }}>{msg.text}</span>
+                  </div>
+                  <p style={styles.outcomeText}>{msg.tip}</p>
+                  
+                  {!isReasonable && (
+                    <div style={styles.copingBox}>
+                      <span style={styles.copingLabel}>Your Coping Action Commitment:</span>
+                      <p style={styles.copingText}>"{copingAction}"</p>
+                    </div>
+                  )}
+
+                  <button onClick={handleSave} style={styles.saveBtn}>
+                    <CheckCircle size={18} />
+                    Log to Triage Diary
+                  </button>
+                </div>
+              </div>
+            );
+          }
+
+          return (
+            <div
+              key={msg.id}
+              style={{
+                ...styles.chatRow,
+                justifyContent: isAssistant ? 'flex-start' : 'flex-end',
+              }}
+            >
+              {isAssistant && (
+                <div style={styles.avatarAssistant}>
+                  <Bot size={16} color="var(--color-charcoal)" />
+                </div>
+              )}
+
+              <div style={styles.messageBubbleWrapper}>
+                <div
+                  style={{
+                    ...styles.messageBubble,
+                    backgroundColor: isAssistant ? 'var(--color-bg-sand)' : 'var(--color-sage)',
+                    color: isAssistant ? 'var(--color-charcoal)' : '#ffffff',
+                    borderRadius: isAssistant ? '4px 16px 16px 16px' : '16px 4px 16px 16px',
+                  }}
+                >
+                  {msg.text}
+                </div>
+                
+                {isAssistant && msg.tip && (
+                  <div style={styles.tipText}>
+                    {msg.tip}
+                  </div>
+                )}
+              </div>
+
+              {!isAssistant && (
+                <div style={styles.avatarUser}>
+                  <User size={16} color="#ffffff" />
+                </div>
+              )}
+            </div>
+          );
+        })}
+        <div ref={chatEndRef} />
       </div>
 
-      {/* Step 1: Trigger logs */}
-      {step === 1 && (
-        <div style={styles.stepContent}>
-          <h3 style={styles.stepTitle}>1. What triggered you?</h3>
-          
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Trigger Source Type</label>
-            <div style={styles.toggleRow}>
-              <button 
-                onClick={() => setTriggerType('external')}
-                style={{ ...styles.toggleBtn, backgroundColor: triggerType === 'external' ? 'var(--color-sage-light)' : 'transparent', borderColor: triggerType === 'external' ? 'var(--color-sage)' : 'var(--color-neutral-border)' }}
-              >
-                External (Event/Person)
-              </button>
-              <button 
-                onClick={() => setTriggerType('internal')}
-                style={{ ...styles.toggleBtn, backgroundColor: triggerType === 'internal' ? 'var(--color-sage-light)' : 'transparent', borderColor: triggerType === 'internal' ? 'var(--color-sage)' : 'var(--color-neutral-border)' }}
-              >
-                Internal (Thought/Memory)
-              </button>
+      {/* Chat Input / Action Bar */}
+      <div style={styles.actionBar}>
+        {currentStep === 0 && (
+          <div style={styles.btnRow}>
+            <button onClick={() => handleSourceType('external')} style={styles.actionBtn}>
+              External (Event/Person)
+            </button>
+            <button onClick={() => handleSourceType('internal')} style={styles.actionBtn}>
+              Internal (Thought/Memory)
+            </button>
+          </div>
+        )}
+
+        {(currentStep === 1 || currentStep === 2 || currentStep === 3 || currentStep === 4 || currentStep === 81 || currentStep === 82) && (
+          <div style={styles.inputContainer}>
+            <input
+              type="text"
+              placeholder={
+                currentStep === 1 ? "Describe the factual trigger..." :
+                currentStep === 2 ? "What thoughts did you have?..." :
+                currentStep === 3 ? "How does your body feel?..." :
+                currentStep === 4 ? "What is the primary emotion?..." :
+                currentStep === 81 ? "What is the actual core threat?..." :
+                "What can you productively do?..."
+              }
+              value={textInput}
+              onChange={(e) => setTextInput(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') handleTextInputSubmit();
+              }}
+              style={styles.chatInput}
+            />
+            <button onClick={handleTextInputSubmit} disabled={!textInput.trim()} style={styles.sendBtn}>
+              <Send size={16} />
+            </button>
+          </div>
+        )}
+
+        {currentStep === 5 && (
+          <div style={styles.sliderContainer}>
+            <div style={styles.sliderLabelRow}>
+              <span style={styles.label}>Emotion Intensity:</span>
+              <span style={styles.intensityBadge}>{emotionIntensity}%</span>
             </div>
-          </div>
-
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Describe the trigger</label>
-            <input 
-              type="text" 
-              placeholder="e.g. Boss sent an urgent email at 7pm" 
-              value={triggerSource} 
-              onChange={(e) => setTriggerSource(e.target.value)}
-              style={styles.inputText}
-            />
-          </div>
-
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Immediate thoughts running in your head</label>
-            <textarea 
-              placeholder="e.g. I am going to get fired, I am not good enough" 
-              value={thought} 
-              onChange={(e) => setThought(e.target.value)}
-              style={styles.textarea}
-            />
-          </div>
-
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Physiological body reactions (e.g. heart beating, chest tight)</label>
-            <input 
-              type="text" 
-              placeholder="e.g. Heart rate spiked, shallow breathing" 
-              value={physiology} 
-              onChange={(e) => setPhysiology(e.target.value)}
-              style={styles.inputText}
-            />
-          </div>
-
-          <button onClick={handleNext} disabled={!triggerSource || !thought} style={styles.nextBtn}>
-            Next Step <ChevronRight size={18} />
-          </button>
-        </div>
-      )}
-
-      {/* Step 2: Emotions */}
-      {step === 2 && (
-        <div style={styles.stepContent}>
-          <h3 style={styles.stepTitle}>2. Emotions & Intensity</h3>
-          
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Identify the primary emotion</label>
-            <input 
-              type="text" 
-              placeholder="e.g. Anxiety, Guilt, Anger" 
-              value={emotion} 
-              onChange={(e) => setEmotion(e.target.value)}
-              style={styles.inputText}
-            />
-          </div>
-
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Emotion Intensity: <span style={styles.highlightText}>{emotionIntensity}%</span></label>
-            <input 
-              type="range" 
-              min="0" 
-              max="100" 
-              value={emotionIntensity} 
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={emotionIntensity}
               onChange={(e) => setEmotionIntensity(parseInt(e.target.value))}
               style={styles.slider}
             />
-          </div>
-
-          <button onClick={handleNext} disabled={!emotion} style={styles.nextBtn}>
-            Next Step <ChevronRight size={18} />
-          </button>
-        </div>
-      )}
-
-      {/* Step 3: Reasonable vs Unreasonable */}
-      {step === 3 && (
-        <div style={styles.stepContent}>
-          <h3 style={styles.stepTitle}>3. Calibrate Your Reaction</h3>
-          <p style={styles.stepDesc}>Is your emotional reaction and interpretation reasonable & helpful in this context?</p>
-          
-          <div style={styles.choiceGrid}>
-            <button 
-              onClick={() => { setIsReasonable(true); handleNext(); }}
-              style={styles.choiceBtn}
-            >
-              <h4 style={{ color: 'var(--color-sage)' }}>Reasonable + Helpful (R+H)</h4>
-              <p style={styles.choiceBtnDesc}>The threat is real, objective, and reacting helps resolve it.</p>
-            </button>
-
-            <button 
-              onClick={() => { setIsReasonable(false); handleNext(); }}
-              style={styles.choiceBtn}
-            >
-              <h4 style={{ color: 'var(--aba-state-red)' }}>Unreasonable / Unhelpful (UR/UH)</h4>
-              <p style={styles.choiceBtnDesc}>The thought is a cognitive loop, anxiety spiral, or not helpful to sit on.</p>
+            <button onClick={handleIntensitySubmit} style={styles.submitBtn}>
+              Confirm Intensity
             </button>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Step 41: R+H sub-wizard (Control & Value) */}
-      {step === 41 && (
-        <div style={styles.stepContent}>
-          <h3 style={styles.stepTitle}>4. Assess Control & Values</h3>
-
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Can you control this threat/stressor?</label>
-            <div style={styles.toggleRow}>
-              <button 
-                onClick={() => setCanControl(true)}
-                style={{ ...styles.toggleBtn, backgroundColor: canControl === true ? 'var(--color-sage-light)' : 'transparent', borderColor: canControl === true ? 'var(--color-sage)' : 'var(--color-neutral-border)' }}
-              >
-                Yes, it is controllable
-              </button>
-              <button 
-                onClick={() => setCanControl(false)}
-                style={{ ...styles.toggleBtn, backgroundColor: canControl === false ? '#FEE2E2' : 'transparent', borderColor: canControl === false ? 'var(--aba-state-red)' : 'var(--color-neutral-border)' }}
-              >
-                No, I cannot control it
-              </button>
-            </div>
+        {currentStep === 6 && (
+          <div style={styles.btnRow}>
+            <button 
+              onClick={() => handleReasonability(true)} 
+              style={{ ...styles.actionBtn, backgroundColor: 'var(--color-sage-light)', color: 'var(--color-sage)', borderColor: 'var(--color-sage)' }}
+            >
+              Reasonable + Helpful (R+H)
+            </button>
+            <button 
+              onClick={() => handleReasonability(false)} 
+              style={{ ...styles.actionBtn, backgroundColor: '#FEE2E2', color: 'var(--aba-state-red)', borderColor: 'var(--aba-state-red)' }}
+            >
+              Unreasonable / Unhelpful (UR/UH)
+            </button>
           </div>
+        )}
 
-          {canControl && (
-            <div style={styles.inputGroup}>
-              <label style={styles.label}>Does responding align with your core Values?</label>
-              <div style={styles.toggleRow}>
-                <button 
-                  onClick={() => setAlignsWithValues(true)}
-                  style={{ ...styles.toggleBtn, backgroundColor: alignsWithValues === true ? 'var(--color-sage-light)' : 'transparent', borderColor: alignsWithValues === true ? 'var(--color-sage)' : 'var(--color-neutral-border)' }}
-                >
-                  Yes, it fits my values
-                </button>
-                <button 
-                  onClick={() => setAlignsWithValues(false)}
-                  style={{ ...styles.toggleBtn, backgroundColor: alignsWithValues === false ? '#FEE2E2' : 'transparent', borderColor: alignsWithValues === false ? 'var(--aba-state-red)' : 'var(--color-neutral-border)' }}
-                >
-                  No, it is irrelevant
-                </button>
-              </div>
-            </div>
-          )}
-
-          <button 
-            onClick={handleNext} 
-            disabled={canControl === null || (canControl === true && alignsWithValues === null)} 
-            style={styles.nextBtn}
-          >
-            Review Outcome <ChevronRight size={18} />
-          </button>
-        </div>
-      )}
-
-      {/* Step 42: UR/UH sub-wizard (Hold protocol) */}
-      {step === 42 && (
-        <div style={styles.stepContent}>
-          <div style={styles.alertBox}>
-            <ShieldAlert size={24} color="var(--aba-state-orange)" />
-            <div>
-              <h4 style={{ color: 'var(--color-charcoal)' }}>HOLD PROTOCOL TRIGGERED</h4>
-              <p style={{ fontSize: '0.8125rem', color: 'var(--color-charcoal-light)' }}>
-                "Act as if you had the correct, calm interpretation." Take a slow breath.
-              </p>
-            </div>
+        {currentStep === 71 && (
+          <div style={styles.btnRow}>
+            <button onClick={() => handleControl(true)} style={styles.actionBtn}>
+              Yes, I can control it
+            </button>
+            <button onClick={() => handleControl(false)} style={{ ...styles.actionBtn, borderColor: 'var(--aba-state-red)', color: 'var(--aba-state-red)' }}>
+              No, I cannot control it
+            </button>
           </div>
+        )}
 
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Define: What is the ACTUAL threat here?</label>
-            <input 
-              type="text" 
-              placeholder="e.g. I am anxious because I value my job security" 
-              value={definedThreat} 
-              onChange={(e) => setDefinedThreat(e.target.value)}
-              style={styles.inputText}
-            />
+        {currentStep === 72 && (
+          <div style={styles.btnRow}>
+            <button onClick={() => handleValues(true)} style={styles.actionBtn}>
+              Yes, it fits my values
+            </button>
+            <button onClick={() => handleValues(false)} style={{ ...styles.actionBtn, borderColor: 'var(--aba-state-red)', color: 'var(--aba-state-red)' }}>
+              No, it does not
+            </button>
           </div>
+        )}
 
-          <div style={styles.inputGroup}>
-            <label style={styles.label}>Define: What can I actually DO about it productively?</label>
-            <input 
-              type="text" 
-              placeholder="e.g. Set a boundaries email reply draft, sleep on it" 
-              value={copingAction} 
-              onChange={(e) => setCopingAction(e.target.value)}
-              style={styles.inputText}
-            />
+        {currentStep === 9 && (
+          <div style={styles.completedBanner}>
+            Calibration complete. Click "Log to Triage Diary" in the diagnostic summary above.
           </div>
-
-          <button onClick={handleNext} disabled={!definedThreat || !copingAction} style={styles.nextBtn}>
-            Review Outcome <ChevronRight size={18} />
-          </button>
-        </div>
-      )}
-
-      {/* Step 5: Final Outcome */}
-      {step === 5 && (
-        <div style={styles.stepContent}>
-          <div style={{ ...styles.outcomeBox, borderLeftColor: getOutcome().color }}>
-            <h3 style={{ ...styles.outcomeTitle, color: getOutcome().color }}>
-              {getOutcome().type}
-            </h3>
-            <p style={styles.outcomeText}>{getOutcome().text}</p>
-          </div>
-
-          {!isReasonable && (
-            <div style={styles.strategyDetails}>
-              <p style={styles.strategyLabel}>Your defined coping action:</p>
-              <p style={styles.strategyValue}>"{copingAction}"</p>
-            </div>
-          )}
-
-          <button onClick={handleSave} style={styles.saveBtn}>
-            <CheckCircle size={18} />
-            Log Trigger to Diary
-          </button>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }
 
 const styles: Record<string, React.CSSProperties> = {
-  container: {
+  wizardContainer: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '1.25rem',
+    height: '520px',
+    backgroundColor: 'var(--color-surface-white)',
+    borderRadius: '24px',
+    overflow: 'hidden',
+    border: '1px solid var(--color-neutral-border)',
   },
   headerRow: {
     display: 'flex',
     justifyContent: 'space-between',
     alignItems: 'center',
+    padding: '1rem 1.25rem',
+    borderBottom: '1px solid var(--color-neutral-border)',
+    backgroundColor: 'var(--color-bg-sand)',
   },
   title: {
-    fontSize: '1.5rem',
+    fontSize: '1.125rem',
+    fontWeight: 700,
     color: 'var(--color-charcoal)',
   },
   resetBtn: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '0.25rem',
     background: 'none',
     border: 'none',
     color: 'var(--color-charcoal-light)',
     cursor: 'pointer',
-    padding: '0.25rem',
+    padding: '0.25rem 0.5rem',
+    borderRadius: '8px',
+    transition: 'background-color 0.2s',
   },
-  progressRow: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: '0.5rem 2rem',
-  },
-  progressDot: {
-    width: '12px',
-    height: '12px',
-    borderRadius: '6px',
-    transition: 'background-color 0.3s ease',
-  },
-  progressLine: {
-    height: '2px',
+  chatViewport: {
     flex: 1,
-    transition: 'background-color 0.3s ease',
-  },
-  stepContent: {
+    overflowY: 'auto',
+    padding: '1.25rem',
     display: 'flex',
     flexDirection: 'column',
     gap: '1.25rem',
+    backgroundColor: 'var(--color-surface-white)',
   },
-  stepTitle: {
-    fontSize: '1.25rem',
-    color: 'var(--color-charcoal)',
-  },
-  stepDesc: {
-    fontSize: '0.875rem',
-    color: 'var(--color-charcoal-light)',
-    marginTop: '-0.75rem',
-  },
-  inputGroup: {
+  chatRow: {
     display: 'flex',
-    flexDirection: 'column',
-    gap: '0.5rem',
-  },
-  label: {
-    fontSize: '0.875rem',
-    fontWeight: 600,
-    color: 'var(--color-charcoal)',
-  },
-  inputText: {
-    width: '100%',
-    borderRadius: '12px',
-    border: '1px solid var(--color-neutral-border)',
-    padding: '0.75rem',
-    fontSize: '0.875rem',
-    outline: 'none',
-  },
-  textarea: {
-    width: '100%',
-    minHeight: '70px',
-    borderRadius: '12px',
-    border: '1px solid var(--color-neutral-border)',
-    padding: '0.75rem',
-    fontFamily: 'inherit',
-    fontSize: '0.875rem',
-    outline: 'none',
-    resize: 'none',
-  },
-  toggleRow: {
-    display: 'flex',
-    gap: '0.5rem',
-  },
-  toggleBtn: {
-    flex: 1,
-    border: '1px solid',
-    borderRadius: '10px',
-    padding: '0.625rem',
-    fontSize: '0.8125rem',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
-  },
-  highlightText: {
-    color: 'var(--color-sage)',
-    fontWeight: 700,
-  },
-  slider: {
-    width: '100%',
-    accentColor: 'var(--color-sage)',
-    cursor: 'pointer',
-  },
-  choiceGrid: {
-    display: 'flex',
-    flexDirection: 'column',
+    alignItems: 'flex-start',
     gap: '0.75rem',
+    maxWidth: '85%',
   },
-  choiceBtn: {
-    textAlign: 'left',
-    padding: '1.25rem',
-    borderRadius: '16px',
-    border: '1px solid var(--color-neutral-border)',
+  avatarAssistant: {
+    width: '28px',
+    height: '28px',
+    borderRadius: '50%',
     backgroundColor: 'var(--color-bg-sand)',
-    cursor: 'pointer',
-    transition: 'all 0.2s ease',
+    border: '1px solid var(--color-neutral-border)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    marginTop: '2px',
+  },
+  avatarUser: {
+    width: '28px',
+    height: '28px',
+    borderRadius: '50%',
+    backgroundColor: 'var(--color-sage)',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    marginTop: '2px',
+    alignSelf: 'flex-end',
+  },
+  messageBubbleWrapper: {
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.375rem',
+    gap: '0.25rem',
   },
-  choiceBtnDesc: {
+  messageBubble: {
+    padding: '0.75rem 1rem',
+    fontSize: '0.875rem',
+    lineHeight: '1.45',
+    boxShadow: '0 1px 2px rgba(0,0,0,0.05)',
+  },
+  tipText: {
     fontSize: '0.75rem',
     color: 'var(--color-charcoal-light)',
+    fontStyle: 'italic',
+    paddingLeft: '0.25rem',
+    opacity: 0.85,
+    lineHeight: '1.3',
   },
-  alertBox: {
+  outcomeMessage: {
+    width: '100%',
     display: 'flex',
-    gap: '0.75rem',
-    alignItems: 'center',
-    backgroundColor: 'var(--color-chamomile)',
-    borderRadius: '12px',
-    padding: '1rem',
+    justifyContent: 'center',
   },
   outcomeBox: {
+    width: '100%',
     borderLeft: '4px solid',
+    borderRadius: '16px',
     padding: '1.25rem',
     backgroundColor: 'var(--color-bg-sand)',
-    borderRadius: '12px',
+    boxShadow: '0 4px 12px rgba(0,0,0,0.02)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '0.5rem',
+    gap: '0.75rem',
   },
   outcomeTitle: {
-    fontSize: '1.125rem',
+    fontSize: '1rem',
     fontWeight: 700,
   },
   outcomeText: {
@@ -518,37 +601,22 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: '1.45',
     color: 'var(--color-charcoal)',
   },
-  strategyDetails: {
+  copingBox: {
     backgroundColor: 'var(--color-sage-light)',
     borderRadius: '12px',
-    padding: '1rem',
+    padding: '0.75rem 1rem',
   },
-  strategyLabel: {
+  copingLabel: {
     fontSize: '0.75rem',
     fontWeight: 700,
     color: 'var(--color-sage)',
     textTransform: 'uppercase',
   },
-  strategyValue: {
+  copingText: {
     fontSize: '0.875rem',
     fontStyle: 'italic',
     color: 'var(--color-charcoal)',
-    marginTop: '0.25rem',
-  },
-  nextBtn: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: '0.375rem',
-    backgroundColor: 'var(--color-charcoal)',
-    color: '#ffffff',
-    border: 'none',
-    borderRadius: '12px',
-    padding: '0.875rem',
-    fontSize: '0.9375rem',
-    fontWeight: 600,
-    cursor: 'pointer',
-    marginTop: '0.5rem',
+    marginTop: '0.125rem',
   },
   saveBtn: {
     display: 'flex',
@@ -559,9 +627,104 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#ffffff',
     border: 'none',
     borderRadius: '12px',
-    padding: '1rem',
-    fontSize: '1rem',
+    padding: '0.75rem 1.25rem',
+    fontSize: '0.875rem',
     fontWeight: 600,
     cursor: 'pointer',
+    alignSelf: 'flex-start',
+    marginTop: '0.25rem',
+    transition: 'opacity 0.2s',
+  },
+  actionBar: {
+    padding: '0.875rem 1.25rem',
+    borderTop: '1px solid var(--color-neutral-border)',
+    backgroundColor: 'var(--color-bg-sand)',
+  },
+  btnRow: {
+    display: 'flex',
+    gap: '0.75rem',
+    flexWrap: 'wrap',
+  },
+  actionBtn: {
+    flex: 1,
+    minWidth: '130px',
+    backgroundColor: 'var(--color-surface-white)',
+    border: '1px solid var(--color-neutral-border)',
+    borderRadius: '12px',
+    padding: '0.75rem',
+    fontSize: '0.8125rem',
+    fontWeight: 600,
+    color: 'var(--color-charcoal)',
+    cursor: 'pointer',
+    textAlign: 'center',
+    transition: 'all 0.2s ease',
+    boxShadow: '0 1px 2px rgba(0,0,0,0.02)',
+  },
+  inputContainer: {
+    display: 'flex',
+    gap: '0.5rem',
+    width: '100%',
+  },
+  chatInput: {
+    flex: 1,
+    borderRadius: '12px',
+    border: '1px solid var(--color-neutral-border)',
+    padding: '0.75rem',
+    fontSize: '0.875rem',
+    outline: 'none',
+    backgroundColor: 'var(--color-surface-white)',
+  },
+  sendBtn: {
+    backgroundColor: 'var(--color-charcoal)',
+    color: '#ffffff',
+    border: 'none',
+    borderRadius: '12px',
+    width: '42px',
+    height: '42px',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    cursor: 'pointer',
+  },
+  sliderContainer: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '0.5rem',
+  },
+  sliderLabelRow: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    fontSize: '0.8125rem',
+  },
+  label: {
+    fontWeight: 700,
+    color: 'var(--color-charcoal-light)',
+    textTransform: 'uppercase',
+  },
+  intensityBadge: {
+    color: 'var(--color-sage)',
+    fontWeight: 700,
+  },
+  slider: {
+    width: '100%',
+    accentColor: 'var(--color-sage)',
+    cursor: 'pointer',
+  },
+  submitBtn: {
+    backgroundColor: 'var(--color-charcoal)',
+    color: '#ffffff',
+    border: 'none',
+    borderRadius: '12px',
+    padding: '0.625rem',
+    fontSize: '0.8125rem',
+    fontWeight: 600,
+    cursor: 'pointer',
+    marginTop: '0.25rem',
+  },
+  completedBanner: {
+    fontSize: '0.8125rem',
+    color: 'var(--color-charcoal-light)',
+    textAlign: 'center',
+    fontStyle: 'italic',
   },
 };

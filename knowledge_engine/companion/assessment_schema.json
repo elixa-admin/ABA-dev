@@ -1,0 +1,10 @@
+{
+  "assessment": {
+    "baseline_fields": [
+      "currentSession",
+      "scores",
+      "emotionalState",
+      "coreBeliefs"
+    ]
+  }
+}

@@ -81,7 +81,11 @@ export default function LoginPage() {
       <div style={styles.splitLeft}>
         <div style={styles.brandPanel}>
           <Link href="/" style={styles.backLink}>← Back to Anchored</Link>
-          <h1 style={styles.brandTitle}>Welcome to<br />Anchored</h1>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1rem', textAlign: 'center' }}>
+            <img src="/logo.png" alt="Anchored logo" style={{ width: '120px', height: '120px', borderRadius: '50%' }} />
+            <h1 style={styles.brandTitle}>Welcome to<br />Anchored</h1>
+            <span style={{ fontSize: '0.875rem', fontStyle: 'italic', color: 'var(--color-golden-sunrise)', letterSpacing: '0.05em' }}>Stay Grounded. Keep Growing.</span>
+          </div>
           <p style={styles.brandSubtitle}>
             Your digital companion for the Anchor-Based Approach. Log in to track your progress, or create an account to begin.
           </p>

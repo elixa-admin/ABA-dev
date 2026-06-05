@@ -112,6 +112,88 @@ export default function PatientJourneyTour({ currentSession, onNavigateTab }: Pa
       tutorial: [
         { title: 'Triage Wizard', description: 'Process triggers and choice paths with the interactive triage flow.', targetTab: 'wizard' }
       ]
+    },
+    7: {
+      focus: 'Emotions & Changing Physiology',
+      description: 'Understand how physiological reset exercises (like box breathing) can immediately de-escalate high-intensity states.',
+      expectation: 'Recognize the connection between body tension and emotional escalation.',
+      homework: 'Experiment with the Sensory Physiology Calm Reset breathing tool in the Worksheets tab.',
+      checkpoints: [
+        'Open Session 7 Worksheet',
+        'Perform 1 minute of box breathing',
+        'Notice reduction in physiological arousal'
+      ],
+      tutorial: [
+        { title: 'Calm Reset', description: 'Navigate to Worksheets to access the physiological breathing reset tool.', targetTab: 'worksheets' }
+      ]
+    },
+    8: {
+      focus: 'Unconditional Attitude of Strength',
+      description: 'Build structural resilience. Choose a proactive attitude of determination regardless of external obstacles.',
+      expectation: 'Consciously transition from helplessness to proactive coping strategies.',
+      homework: 'Focus on consistent daily loggings on the Anchor Wheel and review active goals.',
+      checkpoints: [
+        'Reflect on attitude challenges',
+        'Log ratings daily',
+        'Review active commitments'
+      ],
+      tutorial: [
+        { title: 'State Maintenance', description: 'Consistency is key. Access the main Calibration Wheel.', targetTab: 'wheel' }
+      ]
+    },
+    9: {
+      focus: 'Reasonable vs. Unreasonable Triage (Part 1)',
+      description: 'Calibrate your emotional reactions. Evaluate whether your thoughts and responses are reasonable within your context using the 6 Questions.',
+      expectation: 'Learn to use the 6 Calibration Questions and consult the White State Mentor.',
+      homework: 'Log high-intensity triggers in the Triage Wizard and consult the White State Mentor.',
+      checkpoints: [
+        'Perform trigger triage logs',
+        'Differentiate reasonable outcomes'
+      ],
+      tutorial: [
+        { title: 'Trigger Wizard', description: 'Log a trigger and complete the triage tree.', targetTab: 'wizard' }
+      ]
+    },
+    10: {
+      focus: 'Reasonable vs. Unreasonable Triage (Part 2)',
+      description: 'Calibrate emotional reactions. Consolidate your core beliefs and challenge unreasonable coping mechanisms.',
+      expectation: 'Expose defensive rules that lead to emotional over-reactivity.',
+      homework: 'Log triggers and identify which avoidance rules were active.',
+      checkpoints: [
+        'Complete trigger triages',
+        'Check rules for safety activation'
+      ],
+      tutorial: [
+        { title: 'Trigger Wizard', description: 'Map active triggers to unhealthy safety rules.', targetTab: 'wizard' }
+      ]
+    },
+    11: {
+      focus: 'Reasonable vs. Unreasonable Triage (Part 3)',
+      description: 'Consolidate emotional regulation. Use the Perfect Character framework to simulate balanced actions.',
+      expectation: 'Formulate constructive behavioral responses in Red and Black states.',
+      homework: 'Interact with the White State Mentor to formulate calm, calibrated responses.',
+      checkpoints: [
+        'Review logged triggers',
+        'Formulate mentor-guided actions'
+      ],
+      tutorial: [
+        { title: 'White State Mentor', description: 'Review mentor advice below the wheel on the Calibration tab.', targetTab: 'wheel' }
+      ]
+    },
+    12: {
+      focus: 'The Anchor System & Blueprints',
+      description: 'Co-construct your intellectual and practical blueprints to balance the 9 core life facets.',
+      expectation: 'Translate long-term visions into daily/weekly discipline checklists.',
+      homework: 'Develop structured blueprint strategies and map them to weekly commitments.',
+      checkpoints: [
+        'Review Anchor Wheel ratings',
+        'Create at least two active strategies in the Blueprint tab',
+        'Sync goals with your practitioner'
+      ],
+      tutorial: [
+        { title: 'The Anchor Wheel', description: 'Identify your lowest-rated anchors to target first.', targetTab: 'wheel' },
+        { title: 'My Blueprint Goals', description: 'Add actionable weekly disciplines for your selected anchors.', targetTab: 'blueprint' }
+      ]
     }
   };
 
@@ -144,7 +226,7 @@ export default function PatientJourneyTour({ currentSession, onNavigateTab }: Pa
   };
 
   return (
-    <div style={styles.card}>
+    <div id="journey-tour-card" style={styles.card}>
       <div style={styles.header}>
         <div style={styles.badge}>
           <Sparkles size={14} color="var(--color-sunrise-orange)" />
