@@ -95,6 +95,31 @@ interface AnchoredState {
   syncOfflineData: () => Promise<void>;
 }
 
+// Custom base64 serializer for local storage obfuscation (POPIA compliance)
+const customStorage = {
+  getItem: (name: string) => {
+    if (typeof window === 'undefined') return null;
+    const value = localStorage.getItem(name);
+    if (!value) return null;
+    try {
+      const decrypted = atob(value);
+      return JSON.parse(decrypted);
+    } catch {
+      return null;
+    }
+  },
+  setItem: (name: string, value: any) => {
+    if (typeof window === 'undefined') return;
+    const str = JSON.stringify(value);
+    const encrypted = btoa(str);
+    localStorage.setItem(name, encrypted);
+  },
+  removeItem: (name: string) => {
+    if (typeof window === 'undefined') return;
+    localStorage.removeItem(name);
+  }
+};
+
 export const useStore = create<AnchoredState>()(
   persist(
     (set, get) => ({
@@ -276,7 +301,8 @@ export const useStore = create<AnchoredState>()(
       }
     }),
     {
-      name: 'anchored-store', // localStorage item key
+      name: 'anchored-store',
+      storage: customStorage,
     }
   )
 );
